@@ -1,0 +1,8 @@
+{"type":"mark","label":"browser-start","atMs":1795180136328,"sinceStartMs":28}
+{"type":"rpc","seq":1,"startMs":1795180138266,"endMs":1795180138406,"durationMs":140,"sinceStartMs":1966,"origin":"chrome-extension://glibobbimjmmfljojamaiafhkpbegmbi","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36","batch":false,"request":{"id":"WG3_ijiFsqAGmdV_nZGdM","jsonrpc":"2.0","method":"net_version"},"status":200,"response":{"jsonrpc":"2.0","id":"WG3_ijiFsqAGmdV_nZGdM","result":"11155111"},"blocked":false}
+{"type":"mark","label":"phase:bg:60","atMs":1795180139355,"sinceStartMs":3055}
+{"type":"mark","label":"phase:unlock","atMs":1795180199356,"sinceStartMs":63056}
+{"type":"mark","label":"phase:ui:300","atMs":1795180259699,"sinceStartMs":123399}
+{"type":"mark","label":"phase:closeui","atMs":1795180559700,"sinceStartMs":423400}
+{"type":"mark","label":"phase:bg:300","atMs":1795180559752,"sinceStartMs":423452}
+{"type":"mark","label":"session-end","atMs":1795180859756,"sinceStartMs":723456}

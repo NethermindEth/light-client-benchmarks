@@ -14,5 +14,8 @@
   },
   "dependencies": {
     "viem": "2.55.19"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.16.0"
   }
 }

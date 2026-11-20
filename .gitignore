@@ -2,3 +2,4 @@ node_modules/
 *.log
 .env
 scratch/
+recordings/*/browser-profile/
