@@ -1,0 +1,9 @@
+{
+  "id": "publicnode",
+  "label": "PublicNode (remote full node)",
+  "description": "Public full-node RPC over the internet. Includes network round trips and provider caches: a reference point for wallets on hosted RPC, not a like-for-like local comparison.",
+  "kind": "remote",
+  "url": "https://ethereum-sepolia-rpc.publicnode.com",
+  "wsUrl": "wss://ethereum-sepolia-rpc.publicnode.com",
+  "send": false
+}

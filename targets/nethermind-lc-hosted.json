@@ -1,0 +1,15 @@
+{
+  "id": "nethermind-lc-hosted",
+  "label": "Nethermind LC + hosted personal accounts",
+  "description": "Same image with --host-accounts for the wallet's own accounts, so their complete state is downloaded at startup and kept current on every head.",
+  "kind": "docker",
+  "image": "lcb/nethermind-lc:883a284c37",
+  "source": { "repo": "NethermindEth/nethermind", "commit": "883a284c37", "dockerfile": "tools/LightClient/Dockerfile" },
+  "args": ["--network", "${network}", "--host-accounts", "${personalAccounts}"],
+  "env": { "AllowedHosts": "*" },
+  "statusPath": "/status",
+  "metricsPath": "/metrics",
+  "wsPath": "/ws",
+  "waitForHosted": true,
+  "send": true
+}

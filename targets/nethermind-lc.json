@@ -1,0 +1,14 @@
+{
+  "id": "nethermind-lc",
+  "label": "Nethermind LC",
+  "description": "Nethermind light client with no hosted accounts: every state read is a proof-backed P2P fetch through the bounded verified caches.",
+  "kind": "docker",
+  "image": "lcb/nethermind-lc:883a284c37",
+  "source": { "repo": "NethermindEth/nethermind", "commit": "883a284c37", "dockerfile": "tools/LightClient/Dockerfile" },
+  "args": ["--network", "${network}"],
+  "env": { "AllowedHosts": "*" },
+  "statusPath": "/status",
+  "metricsPath": "/metrics",
+  "wsPath": "/ws",
+  "send": true
+}
