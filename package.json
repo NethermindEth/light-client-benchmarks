@@ -1,0 +1,18 @@
+{
+  "name": "light-client-benchmarks",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Wallet-shaped JSON-RPC scenarios and lifecycle timelines for Ethereum light clients.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "bench": "node src/run.mjs",
+    "report": "node src/report.mjs",
+    "find-fat-accounts": "node tools/find-fat-accounts.mjs --out config/sepolia-fat-accounts.json"
+  },
+  "dependencies": {
+    "viem": "2.55.19"
+  }
+}

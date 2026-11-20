@@ -1,0 +1,148 @@
+{
+  "generatedUtc": "2026-11-20T11:01:29.227Z",
+  "rpc": "ethereum-sepolia-rpc.publicnode.com",
+  "headBlock": 12174829,
+  "scannedBlocks": 300,
+  "fatEoas": [
+    {
+      "address": "0x45a90fd0ef70b1bb5815c9dc9cd62c78f95ded97",
+      "recentTxs": 2119,
+      "nonce": 946308,
+      "balanceWei": "75616517426549431",
+      "delegated": false
+    },
+    {
+      "address": "0x8159a27ecf07363c5982d4d4c11e291530e809f2",
+      "recentTxs": 1648,
+      "nonce": 2713,
+      "balanceWei": "4193471000000000000",
+      "delegated": false
+    },
+    {
+      "address": "0x1816fc7a0142ee126e980f3f2dd1479a20e04682",
+      "recentTxs": 968,
+      "nonce": 341733,
+      "balanceWei": "586705601212957795",
+      "delegated": false
+    },
+    {
+      "address": "0xaa58fedc1a253ccc0a18c1b1691de79ae730d3d7",
+      "recentTxs": 533,
+      "nonce": 39566,
+      "balanceWei": "4993037814138213893",
+      "delegated": false
+    },
+    {
+      "address": "0xfb9eb756a1a5883f17c5894643d99aa437ed513d",
+      "recentTxs": 365,
+      "nonce": 306387,
+      "balanceWei": "48578666023396",
+      "delegated": false
+    },
+    {
+      "address": "0xe500509c69c1238f29931aca56e0c8f365cbd4f8",
+      "recentTxs": 300,
+      "nonce": 8619,
+      "balanceWei": "114545268168225032",
+      "delegated": false
+    },
+    {
+      "address": "0x98e99dea50b69c65f5c6ebf8024afe2b00b5d226",
+      "recentTxs": 300,
+      "nonce": 144207,
+      "balanceWei": "28306394561733541770",
+      "delegated": false
+    },
+    {
+      "address": "0x08d5d46e5fbf2037771089cddd6eeffd9023b452",
+      "recentTxs": 298,
+      "nonce": 148478,
+      "balanceWei": "4652827620661344369",
+      "delegated": false
+    }
+  ],
+  "erc20": [
+    {
+      "address": "0x88afe1d64fb5285fabaf9cc308f85916a60c2366",
+      "symbol": "WETH",
+      "decimals": 18,
+      "recentTransfers": 1032
+    },
+    {
+      "address": "0xf902ba610a4f0a4a0beef039629c23246cd380fa",
+      "symbol": "WBTC",
+      "decimals": 8,
+      "recentTransfers": 868
+    },
+    {
+      "address": "0xc8bdca3cfd13bcb2b1e5c4aa3bc35c7196009e2b",
+      "symbol": "BUZZ",
+      "decimals": 18,
+      "recentTransfers": 669
+    },
+    {
+      "address": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "symbol": "USDC",
+      "decimals": 6,
+      "recentTransfers": 589
+    },
+    {
+      "address": "0x2d6f61c03f9deca746977a9701a697a25a16194e",
+      "symbol": "TPC",
+      "decimals": 18,
+      "recentTransfers": 533
+    },
+    {
+      "address": "0xf350f4b1c4e977cdccb4f2d16585baca695eda02",
+      "symbol": "DAI",
+      "decimals": 18,
+      "recentTransfers": 470
+    },
+    {
+      "address": "0x7b79995e5f793a07bc00c21412e50ecae098e7f9",
+      "symbol": "WETH",
+      "decimals": 18,
+      "recentTransfers": 388
+    },
+    {
+      "address": "0xcbc5ba2476ea0b341eaae67812da539fd333a056",
+      "symbol": "USDT",
+      "decimals": 6,
+      "recentTransfers": 328
+    }
+  ],
+  "hotContracts": [
+    {
+      "address": "0x42ed97b6b3f0249db3222ff44f42ce1ae7af8dd3",
+      "recentCalls": 6183
+    },
+    {
+      "address": "0x5263121df28f91ec3c2773814a7c798c0849e148",
+      "recentCalls": 3007
+    },
+    {
+      "address": "0xb5aadd62fbc1e42bbef02ddbbbcef053ff2acdf9",
+      "recentCalls": 2755
+    },
+    {
+      "address": "0x0419ece34c8124ec121495c9e5f4956620dc6b28",
+      "recentCalls": 2545
+    },
+    {
+      "address": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "recentCalls": 2338
+    },
+    {
+      "address": "0xbe2287be85831b520bca6ab28c57617ee8aee054",
+      "recentCalls": 1158
+    },
+    {
+      "address": "0x94a9d9ac8a22534e3faca9f4e7f2e2cf85d5e4c8",
+      "recentCalls": 667
+    },
+    {
+      "address": "0x2d6f61c03f9deca746977a9701a697a25a16194e",
+      "recentCalls": 533
+    }
+  ]
+}
