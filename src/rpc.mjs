@@ -57,9 +57,7 @@ export class RpcClient {
 
   /** Returns a view that attributes requests to a scenario lane. */
   withScenario(scenario) {
-    const view = Object.create(this);
-    view.scenario = scenario;
-    return view;
+    return Object.assign(new RpcClient(this), { scenario, counter: this.counter });
   }
 
   async #post(body, timeoutMs) {

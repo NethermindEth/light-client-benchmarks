@@ -22,7 +22,7 @@ export default {
       try {
         closers.push(await rpc.subscribe(['newHeads'], (h, at) => {
           const n = Number(h.number);
-          if (!heads[who].has(n)) heads[who].set(n, at - Number(h.timestamp) * 1000);
+          if (!heads[who].has(n)) heads[who].set(n, at + (options.clockOffsetMs ?? 0) - Number(h.timestamp) * 1000);
         }, { step: `newHeads-${who}` }));
         closers.push(await rpc.subscribe(['logs', { address: token, topics: [TRANSFER_TOPIC] }], l => {
           if (!l.removed) logs[who].add(`${Number(l.blockNumber)}:${Number(l.logIndex)}`);

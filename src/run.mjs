@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { RpcClient, Timeline, now } from './rpc.mjs';
 import { startTarget, stopTarget, TargetMonitor, waitUntilServing, docker, sleep } from './lifecycle.mjs';
 import { summarize } from './summary.mjs';
+import { measureClockOffset } from './clock.mjs';
 import { writeReport } from './report.mjs';
 
 import { SCENARIOS } from './scenarios/index.mjs';
@@ -80,6 +81,9 @@ const meta = {
 };
 
 try {
+  meta.clock = await measureClockOffset();
+  options.clockOffsetMs = meta.clock?.offsetMs ?? 0;
+  log(`clock offset ${options.clockOffsetMs} ms (${meta.clock ? 'SNTP ' + meta.clock.host : 'NTP unreachable, assuming 0'})`);
   log(`run ${runId}: starting ${targets.map(t => t.id).join(', ')}`);
   await Promise.all(arms.map(async (arm, i) => {
     const { target } = arm;

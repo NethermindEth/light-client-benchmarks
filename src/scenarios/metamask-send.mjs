@@ -58,6 +58,9 @@ export default {
       nonce: Number(nonce.result), gas: BigInt(gas.result),
       maxPriorityFeePerGas: priority, maxFeePerGas: baseFee * 2n + priority,
     };
+    // The target is the system under test: never sign gas or fees it reports beyond the configured caps.
+    if (tx.gas > BigInt(w.maxGas)) throw new Error(`refusing to sign: gas ${tx.gas} exceeds maxGas ${w.maxGas}`);
+    if (tx.gas * tx.maxFeePerGas > BigInt(w.maxFeeWei)) throw new Error(`refusing to sign: fee cap ${tx.gas * tx.maxFeePerGas} wei exceeds maxFeeWei ${w.maxFeeWei}`);
     const raw = await account.signTransaction(tx);
     mark('signedMs');
 
