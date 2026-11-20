@@ -139,7 +139,7 @@ const rows = [
   ['Portfolio over fat accounts', null],
   ['Individual balanceOf (32, concurrency 4)', a => { const m = sc(a, 'portfolio-fat')?.metrics; return m && m.individualBalancesMs - m.accountsMs; }, fmtMs],
   ['Whole scenario', a => sc(a, 'portfolio-fat')?.durationMs, fmtMs],
-  ['Cross-check mismatches', a => sc(a, 'portfolio-fat')?.metrics.crossCheckMismatches, v => v ?? '–', 'bad'],
+  ['Cross-check mismatches', a => { const m = sc(a, 'portfolio-fat')?.metrics; return m?.crossChecked ? m.crossCheckMismatches : null; }, v => v ?? '–', 'bad'],
   ['Dapp burst', null],
   ['16-call batch', a => sc(a, 'dapp-burst')?.metrics.batchMs, fmtMs],
   ['50 concurrent reads', a => sc(a, 'dapp-burst')?.metrics.burstMs, fmtMs],
@@ -165,12 +165,13 @@ let glance = '<table><thead><tr><th>Measure</th>' + arms.map(a => '<th class="nu
 for (const [name, get, fmt, mode, show] of rows) {
   if (!get) { glance += '<tr><th colspan="' + (arms.length + 1) + '" style="padding-top:14px">' + name + '</th></tr>'; continue; }
   const vals = arms.map(a => { try { return A[a] ? get(a) : null; } catch { return null; } });
-  const finite = vals.filter(v => typeof v === 'number' && Number.isFinite(v));
+  const finite = vals.filter((v, i) => typeof v === 'number' && Number.isFinite(v) && !A[arms[i]]?.failed);
   const best = mode === 'none' || finite.length < 2 ? null : mode === 'high' ? Math.max(...finite) : Math.min(...finite);
   glance += '<tr><td>' + name + '</td>' + vals.map((v, i) => {
     const cls = ['num'];
-    if (best != null && v === best && new Set(finite).size > 1) cls.push('best');
+    if (best != null && v === best && !A[arms[i]]?.failed && new Set(finite).size > 1) cls.push('best');
     if (mode === 'bad' && v > 0) cls.push('bad');
+    if (A[arms[i]]?.failed && v == null && !name.startsWith('HTTP') && !name.startsWith('Peak') && !name.startsWith('Average') && !name.startsWith('Network')) return '<td class="num bad">not serving</td>';
     return '<td class="' + cls.join(' ') + '">' + esc(show ? show(arms[i]) : fmt(v)) + '</td>';
   }).join('') + '</tr>';
 }
@@ -194,7 +195,9 @@ const W = () => Math.max(520, app.clientWidth - 70);
   if (!lc.length) return;
   const startOf = a => events.find(e => e.type === 'milestone' && e.arm === a && e.name === 'started').startMs;
   const ms = a => A[a].milestones;
-  const maxMs = Math.max(...lc.map(a => Math.max(ms(a).first_verified_balance ?? 0, ms(a).hosted_all_current ?? 0, ms(a).stage_running ?? 0))) * 1.05 || 1;
+  const lastSeen = a => Math.max(...events.filter(e => e.arm === a && (e.type === 'sample' || e.type === 'stage')).map(e => e.startMs)) - startOf(a);
+  const endOf = a => ms(a).first_verified_balance ?? lastSeen(a);
+  const maxMs = Math.max(...lc.map(a => Math.max(endOf(a), ms(a).hosted_all_current ?? 0, ms(a).stage_running ?? 0))) * 1.05 || 1;
   const w = W(), left = 190, right = 80, rowH = 64, h = lc.length * rowH + 40;
   const x = v => left + (v / maxMs) * (w - left - right);
   let svg = '<svg width="' + w + '" height="' + h + '" role="img" aria-label="Startup stages per target">';
@@ -205,10 +208,11 @@ const W = () => Math.max(520, app.clientWidth - 70);
     const st = events.filter(e => e.type === 'stage' && e.arm === a);
     st.forEach((s, j) => {
       if (s.stage === 'running') return;
-      const from = s.startMs - t0, to = (st[j + 1]?.startMs ?? s.startMs) - t0;
+      const from = s.startMs - t0, to = st[j + 1] ? st[j + 1].startMs - t0 : endOf(a);
       svg += '<rect x="' + x(from) + '" y="' + y + '" width="' + Math.max(2, x(to) - x(from) - 2) + '" height="22" rx="3" fill="' + stageFill(s.stage) + '" ' +
         tip(label(a) + '\nstage ' + s.stage + ': ' + fmtS(from) + ' → ' + fmtS(to) + ' (' + fmtMs(to - from) + ')') + '/>';
     });
+    if (A[a].failed) svg += '<text x="' + (x(endOf(a)) + 6) + '" y="' + (y + 15) + '" style="fill:var(--critical)">✕ not serving after ' + fmtS(endOf(a)) + '</text>';
     const marks = [['http_listening', 'HTTP'], ['rpc_initialized', 'RPC'], ['latest_head_fresh', 'fresh head'], ['first_verified_balance', 'balance'], ['hosted_all_current', 'hosted']];
     marks.forEach(([k, name]) => {
       const v = ms(a)[k]; if (v == null) return;
