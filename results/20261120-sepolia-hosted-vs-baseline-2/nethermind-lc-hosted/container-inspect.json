@@ -1,0 +1,378 @@
+[
+    {
+        "Id": "882d47d3fed55b9d647f17a2a301eabb47b11b37003fb4c99b8b96d7bee6b6aa",
+        "Created": "2026-11-20T11:45:06.97163342Z",
+        "Path": "./docker-entrypoint.sh",
+        "Args": [
+            "--network",
+            "sepolia",
+            "--host-accounts",
+            "0x3E6907c62263830Ecb72b1fB60a214Cf8a9d3235,0xb004ADd4372a096d0b57a6821b07B01F5b29BA36"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 3871,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-11-20T11:45:07.192140339Z",
+            "FinishedAt": "0001-01-01T00:00:00Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-11-20T11:53:44.140880046Z",
+                        "End": "2026-11-20T11:53:44.225177803Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-20T11:54:14.224655726Z",
+                        "End": "2026-11-20T11:54:14.273533351Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-20T11:54:44.272316963Z",
+                        "End": "2026-11-20T11:54:44.320362614Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-20T11:55:14.319946799Z",
+                        "End": "2026-11-20T11:55:14.364665229Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-11-20T11:55:44.363152497Z",
+                        "End": "2026-11-20T11:55:44.408912897Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:9cbb85d25801f4e6669d84934a4ab54e8e10ee250694612d51a5f8a0ebdcdaf8",
+        "ResolvConfPath": "/var/lib/docker/containers/882d47d3fed55b9d647f17a2a301eabb47b11b37003fb4c99b8b96d7bee6b6aa/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/882d47d3fed55b9d647f17a2a301eabb47b11b37003fb4c99b8b96d7bee6b6aa/hostname",
+        "HostsPath": "/var/lib/docker/containers/882d47d3fed55b9d647f17a2a301eabb47b11b37003fb4c99b8b96d7bee6b6aa/hosts",
+        "LogPath": "",
+        "Name": "/lcb-20261120-sepolia-hosted-vs-baseline-2-nethermind-lc-hosted",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "local",
+                "Config": {}
+            },
+            "NetworkMode": "bridge",
+            "PortBindings": {
+                "30303/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "39010"
+                    }
+                ],
+                "30303/udp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "39010"
+                    }
+                ],
+                "8545/tcp": [
+                    {
+                        "HostIp": "127.0.0.1",
+                        "HostPort": "28555"
+                    }
+                ],
+                "9050/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "39011"
+                    }
+                ],
+                "9050/udp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "39011"
+                    }
+                ],
+                "9051/udp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "39012"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "0b04b20885bd5f1b2ed1bb811c60030ce135dd21ad3b23d8668a9123039de3f9",
+                "Source": "/var/lib/docker/volumes/0b04b20885bd5f1b2ed1bb811c60030ce135dd21ad3b23d8668a9123039de3f9/_data",
+                "Destination": "/data",
+                "Driver": "local",
+                "Mode": "",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "882d47d3fed5",
+            "Domainname": "",
+            "User": "1654",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "30303/tcp": {},
+                "30303/udp": {},
+                "8545/tcp": {},
+                "9050/tcp": {},
+                "9050/udp": {},
+                "9051/udp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "AllowedHosts=*",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "APP_UID=1654",
+                "ASPNETCORE_HTTP_PORTS=",
+                "DOTNET_RUNNING_IN_CONTAINER=true",
+                "DOTNET_VERSION=11.0.0",
+                "ASPNET_VERSION=11.0.0"
+            ],
+            "Cmd": [
+                "--network",
+                "sepolia",
+                "--host-accounts",
+                "0x3E6907c62263830Ecb72b1fB60a214Cf8a9d3235,0xb004ADd4372a096d0b57a6821b07B01F5b29BA36"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "curl -fsS --max-time 4 http://127.0.0.1:8545/status \u003e /dev/null || exit 1"
+                ],
+                "Interval": 30000000000,
+                "Timeout": 5000000000,
+                "StartPeriod": 30000000000,
+                "Retries": 3
+            },
+            "Image": "lcb/nethermind-lc:883a284c37",
+            "Volumes": {
+                "/data": {}
+            },
+            "WorkingDir": "/nethermind-light-client",
+            "Entrypoint": [
+                "./docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "org.opencontainers.image.created": "1970-01-01T00:00:00Z",
+                "org.opencontainers.image.description": "Ethereum light client with verified P2P state and local JSON-RPC.",
+                "org.opencontainers.image.documentation": "https://github.com/NethermindEth/nethermind/blob/master/tools/LightClient/README.md",
+                "org.opencontainers.image.licenses": "LGPL-3.0-only",
+                "org.opencontainers.image.revision": "883a284c37",
+                "org.opencontainers.image.source": "https://github.com/NethermindEth/nethermind",
+                "org.opencontainers.image.title": "Nethermind Light Client",
+                "org.opencontainers.image.url": "https://github.com/NethermindEth/nethermind/tree/master/tools/LightClient",
+                "org.opencontainers.image.vendor": "Demerzel Solutions Limited",
+                "org.opencontainers.image.version": "1.0.1"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "a05fed64ea151b0be24c936ff476a4ab03c3557a28ff18467e4d940da2c1446c",
+            "SandboxKey": "/var/run/docker/netns/a05fed64ea15",
+            "Ports": {
+                "30303/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "39010"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "39010"
+                    }
+                ],
+                "30303/udp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "39010"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "39010"
+                    }
+                ],
+                "8545/tcp": [
+                    {
+                        "HostIp": "127.0.0.1",
+                        "HostPort": "28555"
+                    }
+                ],
+                "9050/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "39011"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "39011"
+                    }
+                ],
+                "9050/udp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "39011"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "39011"
+                    }
+                ],
+                "9051/udp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "39012"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "39012"
+                    }
+                ]
+            },
+            "Networks": {
+                "bridge": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "8ee3ead6d76cc86342d6e9e14a0ecf247885ffe49a6b7124e5aa25a7d0e58aeb",
+                    "EndpointID": "7e9f015dc187462828b4c4d9bf31237517b131cf4b1e71c008bdf31ddaf1dddd",
+                    "Gateway": "172.17.0.1",
+                    "IPAddress": "172.17.0.2",
+                    "MacAddress": "1e:2c:15:60:77:1d",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": null
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:093768b850345380730ac6c6ec99632c684218f7d166c2cbffed8778924b03a5",
+            "size": 2576,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]
