@@ -1,0 +1,1007 @@
+{
+  "runId": "20261120-sepolia-real-wallet-replay",
+  "network": "sepolia",
+  "arms": {
+    "nethermind-lc": {
+      "label": "Nethermind LC",
+      "milestones": {
+        "started": 0,
+        "container_created": 8316,
+        "http_listening": 9417,
+        "stage_checkpoint": 9417,
+        "stage_beacon": 11517,
+        "stage_bootstrap": 12044,
+        "stage_running": 377821,
+        "rpc_initialized": 377821,
+        "finalized_head_known": 377821,
+        "first_verified_balance": 379130,
+        "latest_head_fresh": 379390
+      },
+      "failed": null,
+      "scenarios": {
+        "replay@metamask-open-idle": {
+          "durationMs": 320135,
+          "metrics": {
+            "replayedMs": 320134,
+            "requests": 22,
+            "skippedSends": 0,
+            "failedRequests": 0,
+            "failedAsRecorded": 0,
+            "recordedSpanMs": 319960
+          },
+          "notes": [],
+          "error": null
+        },
+        "replay@metamask-send": {
+          "durationMs": 192843,
+          "metrics": {
+            "replayedMs": 192842,
+            "requests": 39,
+            "skippedSends": 1,
+            "failedRequests": 0,
+            "failedAsRecorded": 2,
+            "recordedSpanMs": 192673
+          },
+          "notes": [],
+          "error": null
+        },
+        "replay@rabby-custom-network": {
+          "durationMs": 66,
+          "metrics": {
+            "replayedMs": 64,
+            "requests": 1,
+            "skippedSends": 0,
+            "failedRequests": 0,
+            "failedAsRecorded": 0,
+            "recordedSpanMs": 0
+          },
+          "notes": [],
+          "error": null
+        }
+      },
+      "requests": {
+        "total": 65,
+        "failed": 2,
+        "startupProbes": 13
+      },
+      "latencyByMethod": {
+        "eth_blockNumber": {
+          "count": 21,
+          "p50": 18.2,
+          "p90": 19.1,
+          "p99": 25.4,
+          "max": 25,
+          "failed": 0
+        },
+        "eth_call": {
+          "count": 22,
+          "p50": 145.1,
+          "p90": 156.6,
+          "p99": 706.5,
+          "max": 707,
+          "failed": 2
+        },
+        "eth_estimateGas": {
+          "count": 1,
+          "p50": 21.7,
+          "p90": 21.7,
+          "p99": 21.7,
+          "max": 22,
+          "failed": 0
+        },
+        "eth_getBalance": {
+          "count": 2,
+          "p50": 49.7,
+          "p90": 49.7,
+          "p99": 49.7,
+          "max": 50,
+          "failed": 0
+        },
+        "eth_getBlockByHash": {
+          "count": 1,
+          "p50": 235.5,
+          "p90": 235.5,
+          "p99": 235.5,
+          "max": 236,
+          "failed": 0
+        },
+        "eth_getBlockByNumber": {
+          "count": 3,
+          "p50": 194.8,
+          "p90": 324,
+          "p99": 324,
+          "max": 324,
+          "failed": 0
+        },
+        "eth_getCode": {
+          "count": 2,
+          "p50": 18.6,
+          "p90": 18.6,
+          "p99": 18.6,
+          "max": 19,
+          "failed": 0
+        },
+        "eth_getTransactionByHash": {
+          "count": 3,
+          "p50": 140,
+          "p90": 204.2,
+          "p99": 204.2,
+          "max": 204,
+          "failed": 0
+        },
+        "eth_getTransactionCount": {
+          "count": 2,
+          "p50": 85.3,
+          "p90": 85.3,
+          "p99": 85.3,
+          "max": 85,
+          "failed": 0
+        },
+        "eth_getTransactionReceipt": {
+          "count": 4,
+          "p50": 150.6,
+          "p90": 5339,
+          "p99": 5339,
+          "max": 5339,
+          "failed": 0
+        },
+        "net_version": {
+          "count": 2,
+          "p50": 13.1,
+          "p90": 13.1,
+          "p99": 13.1,
+          "max": 13,
+          "failed": 0
+        }
+      },
+      "latencyByStep": {
+        "replay@metamask-open-idle / replay eth_blockNumber": {
+          "count": 10,
+          "p50": 18.4,
+          "p90": 25.4,
+          "p99": 25.4,
+          "max": 25,
+          "failed": 0
+        },
+        "replay@metamask-open-idle / replay eth_call": {
+          "count": 10,
+          "p50": 147,
+          "p90": 706.5,
+          "p99": 706.5,
+          "max": 707,
+          "failed": 0
+        },
+        "replay@metamask-open-idle / replay eth_getBlockByNumber": {
+          "count": 1,
+          "p50": 324,
+          "p90": 324,
+          "p99": 324,
+          "max": 324,
+          "failed": 0
+        },
+        "replay@metamask-open-idle / replay net_version": {
+          "count": 1,
+          "p50": 13.1,
+          "p90": 13.1,
+          "p99": 13.1,
+          "max": 13,
+          "failed": 0
+        },
+        "replay@metamask-open-idle / replay-anchor": {
+          "count": 1,
+          "p50": 16.1,
+          "p90": 16.1,
+          "p99": 16.1,
+          "max": 16,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_blockNumber": {
+          "count": 8,
+          "p50": 18.4,
+          "p90": 18.6,
+          "p99": 18.6,
+          "max": 19,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_call": {
+          "count": 12,
+          "p50": 125.4,
+          "p90": 146.5,
+          "p99": 146.6,
+          "max": 147,
+          "failed": 2
+        },
+        "replay@metamask-send / replay eth_estimateGas": {
+          "count": 1,
+          "p50": 21.7,
+          "p90": 21.7,
+          "p99": 21.7,
+          "max": 22,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getBalance": {
+          "count": 1,
+          "p50": 18.4,
+          "p90": 18.4,
+          "p99": 18.4,
+          "max": 18,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getBlockByHash": {
+          "count": 1,
+          "p50": 235.5,
+          "p90": 235.5,
+          "p99": 235.5,
+          "max": 236,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getBlockByNumber": {
+          "count": 2,
+          "p50": 194.8,
+          "p90": 194.8,
+          "p99": 194.8,
+          "max": 195,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getCode": {
+          "count": 2,
+          "p50": 18.6,
+          "p90": 18.6,
+          "p99": 18.6,
+          "max": 19,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getTransactionByHash": {
+          "count": 3,
+          "p50": 140,
+          "p90": 204.2,
+          "p99": 204.2,
+          "max": 204,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getTransactionCount": {
+          "count": 2,
+          "p50": 85.3,
+          "p90": 85.3,
+          "p99": 85.3,
+          "max": 85,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getTransactionReceipt": {
+          "count": 4,
+          "p50": 150.6,
+          "p90": 5339,
+          "p99": 5339,
+          "max": 5339,
+          "failed": 0
+        },
+        "replay@metamask-send / replay net_version": {
+          "count": 1,
+          "p50": 4.2,
+          "p90": 4.2,
+          "p99": 4.2,
+          "max": 4,
+          "failed": 0
+        },
+        "replay@metamask-send / replay-anchor": {
+          "count": 1,
+          "p50": 17.7,
+          "p90": 17.7,
+          "p99": 17.7,
+          "max": 18,
+          "failed": 0
+        },
+        "replay@rabby-custom-network / replay eth_getBalance": {
+          "count": 1,
+          "p50": 49.7,
+          "p90": 49.7,
+          "p99": 49.7,
+          "max": 50,
+          "failed": 0
+        },
+        "replay@rabby-custom-network / replay-anchor": {
+          "count": 1,
+          "p50": 14.2,
+          "p90": 14.2,
+          "p99": 14.2,
+          "max": 14,
+          "failed": 0
+        }
+      },
+      "errors": [
+        {
+          "method": "eth_getBalance",
+          "code": "timeout",
+          "message": "The operation was aborted due to timeout",
+          "count": 11
+        },
+        {
+          "method": "eth_call",
+          "code": "-32000",
+          "message": "stack underflow",
+          "count": 2
+        },
+        {
+          "method": "eth_getBalance",
+          "code": "transport",
+          "message": "fetch failed",
+          "count": 1
+        }
+      ],
+      "resources": {
+        "cpuAvgPercent": 13.6,
+        "cpuMaxPercent": 66.51,
+        "memMaxMiB": 568,
+        "netRxMiB": 99,
+        "netTxMiB": 107,
+        "peersLast": {
+          "beacon": 4,
+          "execution": 21,
+          "snap": 16
+        },
+        "headLagMedianBlocks": 3,
+        "headLagMaxBlocks": 4
+      }
+    },
+    "nethermind-lc-hosted": {
+      "label": "Nethermind LC + hosted personal accounts",
+      "milestones": {
+        "started": 0,
+        "container_created": 8453,
+        "http_listening": 9060,
+        "stage_checkpoint": 9060,
+        "stage_beacon": 11138,
+        "stage_bootstrap": 12203,
+        "stage_running": 34197,
+        "rpc_initialized": 34197,
+        "finalized_head_known": 34197,
+        "latest_head_fresh": 42588,
+        "hosted_current:0x3e6907c62263830ecb72b1fb60a214cf8a9d3235": 42588,
+        "hosted_current:0xb004add4372a096d0b57a6821b07b01f5b29ba36": 42588,
+        "hosted_all_current": 42588,
+        "first_verified_balance": 43207
+      },
+      "failed": null,
+      "scenarios": {
+        "replay@metamask-open-idle": {
+          "durationMs": 320086,
+          "metrics": {
+            "replayedMs": 320086,
+            "requests": 22,
+            "skippedSends": 0,
+            "failedRequests": 0,
+            "failedAsRecorded": 0,
+            "recordedSpanMs": 319960
+          },
+          "notes": [],
+          "error": null
+        },
+        "replay@metamask-send": {
+          "durationMs": 192798,
+          "metrics": {
+            "replayedMs": 192797,
+            "requests": 39,
+            "skippedSends": 1,
+            "failedRequests": 0,
+            "failedAsRecorded": 2,
+            "recordedSpanMs": 192673
+          },
+          "notes": [],
+          "error": null
+        },
+        "replay@rabby-custom-network": {
+          "durationMs": 61,
+          "metrics": {
+            "replayedMs": 59,
+            "requests": 1,
+            "skippedSends": 0,
+            "failedRequests": 0,
+            "failedAsRecorded": 0,
+            "recordedSpanMs": 0
+          },
+          "notes": [],
+          "error": null
+        }
+      },
+      "requests": {
+        "total": 65,
+        "failed": 2,
+        "startupProbes": 5
+      },
+      "latencyByMethod": {
+        "eth_blockNumber": {
+          "count": 21,
+          "p50": 18.5,
+          "p90": 19.6,
+          "p99": 19.7,
+          "max": 20,
+          "failed": 0
+        },
+        "eth_call": {
+          "count": 22,
+          "p50": 96.8,
+          "p90": 98.4,
+          "p99": 395.1,
+          "max": 395,
+          "failed": 2
+        },
+        "eth_estimateGas": {
+          "count": 1,
+          "p50": 21.5,
+          "p90": 21.5,
+          "p99": 21.5,
+          "max": 22,
+          "failed": 0
+        },
+        "eth_getBalance": {
+          "count": 2,
+          "p50": 54,
+          "p90": 54,
+          "p99": 54,
+          "max": 54,
+          "failed": 0
+        },
+        "eth_getBlockByHash": {
+          "count": 1,
+          "p50": 438.4,
+          "p90": 438.4,
+          "p99": 438.4,
+          "max": 438,
+          "failed": 0
+        },
+        "eth_getBlockByNumber": {
+          "count": 3,
+          "p50": 173.5,
+          "p90": 199.4,
+          "p99": 199.4,
+          "max": 199,
+          "failed": 0
+        },
+        "eth_getCode": {
+          "count": 2,
+          "p50": 50.6,
+          "p90": 50.6,
+          "p99": 50.6,
+          "max": 51,
+          "failed": 0
+        },
+        "eth_getTransactionByHash": {
+          "count": 3,
+          "p50": 102.7,
+          "p90": 150.7,
+          "p99": 150.7,
+          "max": 151,
+          "failed": 0
+        },
+        "eth_getTransactionCount": {
+          "count": 2,
+          "p50": 61.4,
+          "p90": 61.4,
+          "p99": 61.4,
+          "max": 61,
+          "failed": 0
+        },
+        "eth_getTransactionReceipt": {
+          "count": 4,
+          "p50": 120,
+          "p90": 5408.4,
+          "p99": 5408.4,
+          "max": 5408,
+          "failed": 0
+        },
+        "net_version": {
+          "count": 2,
+          "p50": 6.2,
+          "p90": 6.2,
+          "p99": 6.2,
+          "max": 6,
+          "failed": 0
+        }
+      },
+      "latencyByStep": {
+        "replay@metamask-open-idle / replay eth_blockNumber": {
+          "count": 10,
+          "p50": 19,
+          "p90": 19.6,
+          "p99": 19.6,
+          "max": 20,
+          "failed": 0
+        },
+        "replay@metamask-open-idle / replay eth_call": {
+          "count": 10,
+          "p50": 98.1,
+          "p90": 395.1,
+          "p99": 395.1,
+          "max": 395,
+          "failed": 0
+        },
+        "replay@metamask-open-idle / replay eth_getBlockByNumber": {
+          "count": 1,
+          "p50": 199.4,
+          "p90": 199.4,
+          "p99": 199.4,
+          "max": 199,
+          "failed": 0
+        },
+        "replay@metamask-open-idle / replay net_version": {
+          "count": 1,
+          "p50": 6.2,
+          "p90": 6.2,
+          "p99": 6.2,
+          "max": 6,
+          "failed": 0
+        },
+        "replay@metamask-open-idle / replay-anchor": {
+          "count": 1,
+          "p50": 14.4,
+          "p90": 14.4,
+          "p99": 14.4,
+          "max": 14,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_blockNumber": {
+          "count": 8,
+          "p50": 18.6,
+          "p90": 19.7,
+          "p99": 19.7,
+          "max": 20,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_call": {
+          "count": 12,
+          "p50": 88,
+          "p90": 97.7,
+          "p99": 98.4,
+          "max": 98,
+          "failed": 2
+        },
+        "replay@metamask-send / replay eth_estimateGas": {
+          "count": 1,
+          "p50": 21.5,
+          "p90": 21.5,
+          "p99": 21.5,
+          "max": 22,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getBalance": {
+          "count": 1,
+          "p50": 51.6,
+          "p90": 51.6,
+          "p99": 51.6,
+          "max": 52,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getBlockByHash": {
+          "count": 1,
+          "p50": 438.4,
+          "p90": 438.4,
+          "p99": 438.4,
+          "max": 438,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getBlockByNumber": {
+          "count": 2,
+          "p50": 173.5,
+          "p90": 173.5,
+          "p99": 173.5,
+          "max": 174,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getCode": {
+          "count": 2,
+          "p50": 50.6,
+          "p90": 50.6,
+          "p99": 50.6,
+          "max": 51,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getTransactionByHash": {
+          "count": 3,
+          "p50": 102.7,
+          "p90": 150.7,
+          "p99": 150.7,
+          "max": 151,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getTransactionCount": {
+          "count": 2,
+          "p50": 61.4,
+          "p90": 61.4,
+          "p99": 61.4,
+          "max": 61,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getTransactionReceipt": {
+          "count": 4,
+          "p50": 120,
+          "p90": 5408.4,
+          "p99": 5408.4,
+          "max": 5408,
+          "failed": 0
+        },
+        "replay@metamask-send / replay net_version": {
+          "count": 1,
+          "p50": 4.1,
+          "p90": 4.1,
+          "p99": 4.1,
+          "max": 4,
+          "failed": 0
+        },
+        "replay@metamask-send / replay-anchor": {
+          "count": 1,
+          "p50": 17.4,
+          "p90": 17.4,
+          "p99": 17.4,
+          "max": 17,
+          "failed": 0
+        },
+        "replay@rabby-custom-network / replay eth_getBalance": {
+          "count": 1,
+          "p50": 54,
+          "p90": 54,
+          "p99": 54,
+          "max": 54,
+          "failed": 0
+        },
+        "replay@rabby-custom-network / replay-anchor": {
+          "count": 1,
+          "p50": 5.1,
+          "p90": 5.1,
+          "p99": 5.1,
+          "max": 5,
+          "failed": 0
+        }
+      },
+      "errors": [
+        {
+          "method": "eth_getBalance",
+          "code": "-32001",
+          "message": "A fresh authenticated optimistic execution head is unavailable; retry after consensus sync.",
+          "count": 3
+        },
+        {
+          "method": "eth_call",
+          "code": "-32000",
+          "message": "stack underflow",
+          "count": 2
+        },
+        {
+          "method": "eth_getBalance",
+          "code": "transport",
+          "message": "fetch failed",
+          "count": 1
+        }
+      ],
+      "resources": {
+        "cpuAvgPercent": 12.2,
+        "cpuMaxPercent": 66.8,
+        "memMaxMiB": 570,
+        "netRxMiB": 91,
+        "netTxMiB": 108,
+        "peersLast": {
+          "beacon": 4,
+          "execution": 22,
+          "snap": 18
+        },
+        "headLagMedianBlocks": 3,
+        "headLagMaxBlocks": 82
+      }
+    },
+    "publicnode": {
+      "label": "PublicNode (remote full node)",
+      "milestones": {
+        "started": 0,
+        "first_verified_balance": 51
+      },
+      "failed": null,
+      "scenarios": {
+        "replay@metamask-open-idle": {
+          "durationMs": 320081,
+          "metrics": {
+            "replayedMs": 320080,
+            "requests": 22,
+            "skippedSends": 0,
+            "failedRequests": 0,
+            "failedAsRecorded": 0,
+            "recordedSpanMs": 319960
+          },
+          "notes": [],
+          "error": null
+        },
+        "replay@metamask-send": {
+          "durationMs": 192813,
+          "metrics": {
+            "replayedMs": 192812,
+            "requests": 39,
+            "skippedSends": 1,
+            "failedRequests": 0,
+            "failedAsRecorded": 2,
+            "recordedSpanMs": 192673
+          },
+          "notes": [],
+          "error": null
+        },
+        "replay@rabby-custom-network": {
+          "durationMs": 140,
+          "metrics": {
+            "replayedMs": 138,
+            "requests": 1,
+            "skippedSends": 0,
+            "failedRequests": 0,
+            "failedAsRecorded": 0,
+            "recordedSpanMs": 0
+          },
+          "notes": [],
+          "error": null
+        }
+      },
+      "requests": {
+        "total": 65,
+        "failed": 2,
+        "startupProbes": 1
+      },
+      "latencyByMethod": {
+        "eth_blockNumber": {
+          "count": 21,
+          "p50": 68,
+          "p90": 75.2,
+          "p99": 144.9,
+          "max": 145,
+          "failed": 0
+        },
+        "eth_call": {
+          "count": 22,
+          "p50": 73.8,
+          "p90": 83.1,
+          "p99": 132.9,
+          "max": 133,
+          "failed": 2
+        },
+        "eth_estimateGas": {
+          "count": 1,
+          "p50": 63.2,
+          "p90": 63.2,
+          "p99": 63.2,
+          "max": 63,
+          "failed": 0
+        },
+        "eth_getBalance": {
+          "count": 2,
+          "p50": 69.7,
+          "p90": 69.7,
+          "p99": 69.7,
+          "max": 70,
+          "failed": 0
+        },
+        "eth_getBlockByHash": {
+          "count": 1,
+          "p50": 137.2,
+          "p90": 137.2,
+          "p99": 137.2,
+          "max": 137,
+          "failed": 0
+        },
+        "eth_getBlockByNumber": {
+          "count": 3,
+          "p50": 62.5,
+          "p90": 63.4,
+          "p99": 63.4,
+          "max": 63,
+          "failed": 0
+        },
+        "eth_getCode": {
+          "count": 2,
+          "p50": 72.4,
+          "p90": 72.4,
+          "p99": 72.4,
+          "max": 72,
+          "failed": 0
+        },
+        "eth_getTransactionByHash": {
+          "count": 3,
+          "p50": 69.6,
+          "p90": 77.3,
+          "p99": 77.3,
+          "max": 77,
+          "failed": 0
+        },
+        "eth_getTransactionCount": {
+          "count": 2,
+          "p50": 66.9,
+          "p90": 66.9,
+          "p99": 66.9,
+          "max": 67,
+          "failed": 0
+        },
+        "eth_getTransactionReceipt": {
+          "count": 4,
+          "p50": 73.8,
+          "p90": 87.5,
+          "p99": 87.5,
+          "max": 88,
+          "failed": 0
+        },
+        "net_version": {
+          "count": 2,
+          "p50": 57.1,
+          "p90": 57.1,
+          "p99": 57.1,
+          "max": 57,
+          "failed": 0
+        }
+      },
+      "latencyByStep": {
+        "replay@metamask-open-idle / replay eth_blockNumber": {
+          "count": 10,
+          "p50": 66.3,
+          "p90": 75.2,
+          "p99": 75.2,
+          "max": 75,
+          "failed": 0
+        },
+        "replay@metamask-open-idle / replay eth_call": {
+          "count": 10,
+          "p50": 71.6,
+          "p90": 77.3,
+          "p99": 77.3,
+          "max": 77,
+          "failed": 0
+        },
+        "replay@metamask-open-idle / replay eth_getBlockByNumber": {
+          "count": 1,
+          "p50": 63.4,
+          "p90": 63.4,
+          "p99": 63.4,
+          "max": 63,
+          "failed": 0
+        },
+        "replay@metamask-open-idle / replay net_version": {
+          "count": 1,
+          "p50": 47.9,
+          "p90": 47.9,
+          "p99": 47.9,
+          "max": 48,
+          "failed": 0
+        },
+        "replay@metamask-open-idle / replay-anchor": {
+          "count": 1,
+          "p50": 42.5,
+          "p90": 42.5,
+          "p99": 42.5,
+          "max": 43,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_blockNumber": {
+          "count": 8,
+          "p50": 68.6,
+          "p90": 144.9,
+          "p99": 144.9,
+          "max": 145,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_call": {
+          "count": 12,
+          "p50": 76.3,
+          "p90": 118.9,
+          "p99": 132.9,
+          "max": 133,
+          "failed": 2
+        },
+        "replay@metamask-send / replay eth_estimateGas": {
+          "count": 1,
+          "p50": 63.2,
+          "p90": 63.2,
+          "p99": 63.2,
+          "max": 63,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getBalance": {
+          "count": 1,
+          "p50": 60.9,
+          "p90": 60.9,
+          "p99": 60.9,
+          "max": 61,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getBlockByHash": {
+          "count": 1,
+          "p50": 137.2,
+          "p90": 137.2,
+          "p99": 137.2,
+          "max": 137,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getBlockByNumber": {
+          "count": 2,
+          "p50": 62.5,
+          "p90": 62.5,
+          "p99": 62.5,
+          "max": 63,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getCode": {
+          "count": 2,
+          "p50": 72.4,
+          "p90": 72.4,
+          "p99": 72.4,
+          "max": 72,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getTransactionByHash": {
+          "count": 3,
+          "p50": 69.6,
+          "p90": 77.3,
+          "p99": 77.3,
+          "max": 77,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getTransactionCount": {
+          "count": 2,
+          "p50": 66.9,
+          "p90": 66.9,
+          "p99": 66.9,
+          "max": 67,
+          "failed": 0
+        },
+        "replay@metamask-send / replay eth_getTransactionReceipt": {
+          "count": 4,
+          "p50": 73.8,
+          "p90": 87.5,
+          "p99": 87.5,
+          "max": 88,
+          "failed": 0
+        },
+        "replay@metamask-send / replay net_version": {
+          "count": 1,
+          "p50": 57.1,
+          "p90": 57.1,
+          "p99": 57.1,
+          "max": 57,
+          "failed": 0
+        },
+        "replay@metamask-send / replay-anchor": {
+          "count": 1,
+          "p50": 55.1,
+          "p90": 55.1,
+          "p99": 55.1,
+          "max": 55,
+          "failed": 0
+        },
+        "replay@rabby-custom-network / replay eth_getBalance": {
+          "count": 1,
+          "p50": 69.7,
+          "p90": 69.7,
+          "p99": 69.7,
+          "max": 70,
+          "failed": 0
+        },
+        "replay@rabby-custom-network / replay-anchor": {
+          "count": 1,
+          "p50": 68.5,
+          "p90": 68.5,
+          "p99": 68.5,
+          "max": 69,
+          "failed": 0
+        }
+      },
+      "errors": [
+        {
+          "method": "eth_call",
+          "code": "-32003",
+          "message": "EVM error: StackUnderflow",
+          "count": 2
+        }
+      ],
+      "resources": {
+        "cpuAvgPercent": null,
+        "cpuMaxPercent": null,
+        "memMaxMiB": null,
+        "netRxMiB": null,
+        "netTxMiB": null,
+        "peersLast": null,
+        "headLagMedianBlocks": 0,
+        "headLagMaxBlocks": 1
+      }
+    }
+  }
+}

@@ -4,8 +4,38 @@ Open `report.html` in a run directory for the full timeline, waterfalls and per-
 
 | Run | Targets | Notes |
 | --- | --- | --- |
+| [20261120-sepolia-real-wallet-replay](20261120-sepolia-real-wallet-replay/report.html) | `nethermind-lc`, `nethermind-lc-hosted`, `publicnode` | Real MetaMask 13.57.0 and Rabby 0.94.17 sessions replayed at recorded timing ([profiles](../docs/real-wallet-profiles.md)). |
 | [20261120-sepolia-hosted-vs-baseline-2](20261120-sepolia-hosted-vs-baseline-2/report.html) | `nethermind-lc`, `nethermind-lc-hosted`, `publicnode` | First complete comparison. Two real transfers were sent through the light clients. |
 | [20261120-sepolia-hosted-vs-baseline](20261120-sepolia-hosted-vs-baseline/report.html) | same | `nethermind-lc` never served within 20 min (no beacon peer served `LightClientBootstrap` for the checkpoint). The send was refused by a gas cap that was too tight, raised afterwards. |
+
+## Real wallet sessions (run 3)
+
+Replays of [captured MetaMask and Rabby sessions](../docs/real-wallet-profiles.md). The real
+load is small: 22 requests over 5 min for MetaMask open + idle, 39 for a send, and 1 for Rabby's
+custom-network view. Median latency per request:
+
+| Replay | LC | LC + hosted | PublicNode (remote) |
+| --- | ---: | ---: | ---: |
+| MetaMask open + 5 min idle (22 req) | p50 144 ms, max 706 ms | p50 20 ms, max 395 ms | p50 68 ms, max 77 ms |
+| &nbsp;&nbsp;Multicall3 `getEthBalance` (`eth_call`) | 147 ms | 98 ms | 71 ms |
+| &nbsp;&nbsp;`eth_getBlockByNumber` (pinned) | 324 ms | 199 ms | 63 ms |
+| MetaMask send flow (39 req, broadcast skipped) | p50 85 ms, max 5.3 s | p50 61 ms, max 5.4 s | p50 69 ms, max 145 ms |
+| Rabby custom-network balance (1 req) | 50 ms | 54 ms | 70 ms |
+
+- **Wallet-shaped traffic is fast on the light client.** Apart from one lookup, every request in
+  the real sessions answered within ~0.7 s and nothing failed beyond the two requests that also
+  failed on the full node in the original capture (`eth_call` without `to`). The heavy synthetic
+  scenarios are where it struggles.
+- **Hosted personal accounts help here.** With hosting, the 30 s balance poll (Multicall3
+  `getEthBalance` through `eth_call`) took 98 ms instead of 147 ms, and the session median was
+  20 ms instead of 144 ms.
+- **Transactions the light client didn't relay are invisible once older than its scan window.**
+  `eth_getTransactionReceipt` and `eth_getTransactionByHash` for the captured MetaMask transaction
+  (~300 blocks old at replay time) returned `null` on both light-client arms after a 5.3 s scan;
+  PublicNode returned it. MetaMask would keep such a transaction "pending". This hits a user who
+  restarts the light client after sending, or who sent through another RPC. Transactions relayed
+  by the light client itself were found (run 2).
+- Startup varied again: 43 s (hosted) and 379 s (plain).
 
 ## Findings so far (Sepolia, light client at `883a284c37`)
 
