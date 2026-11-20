@@ -6,6 +6,7 @@ import metamaskSend from './metamask-send.mjs';
 import historyLookups from './history-lookups.mjs';
 import metamaskIdle from './metamask-idle.mjs';
 import realtimeHeads from './realtime-heads.mjs';
+import replay from './replay.mjs';
 
 export const SCENARIOS = Object.fromEntries(
-  [metamaskOpen, kohakuRailgun, portfolioFat, dappBurst, metamaskSend, historyLookups, metamaskIdle, realtimeHeads].map(s => [s.id, s]));
+  [metamaskOpen, kohakuRailgun, portfolioFat, dappBurst, metamaskSend, historyLookups, metamaskIdle, realtimeHeads, replay].map(s => [s.id, s]));

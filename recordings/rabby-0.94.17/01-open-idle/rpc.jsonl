@@ -1,0 +1,10 @@
+{"type":"mark","label":"browser-start","atMs":1795182693002,"sinceStartMs":19}
+{"type":"mark","label":"phase:bg:30","atMs":1795182696014,"sinceStartMs":3031}
+{"type":"mark","label":"phase:unlock","atMs":1795182726030,"sinceStartMs":33047}
+{"type":"mark","label":"open-popup","atMs":1795182727888,"sinceStartMs":34905}
+{"type":"mark","label":"unlock","atMs":1795182728493,"sinceStartMs":35510}
+{"type":"mark","label":"home-shown","atMs":1795182729029,"sinceStartMs":36046}
+{"type":"mark","label":"phase:ui:300","atMs":1795182729042,"sinceStartMs":36059}
+{"type":"mark","label":"phase:closeui","atMs":1795183029047,"sinceStartMs":336064}
+{"type":"mark","label":"phase:bg:300","atMs":1795183030615,"sinceStartMs":337632}
+{"type":"mark","label":"session-end","atMs":1795183330623,"sinceStartMs":637640}

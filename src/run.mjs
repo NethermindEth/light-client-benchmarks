@@ -31,6 +31,10 @@ const { values: args } = parseArgs({
     'hosted-timeout-ms': { type: 'string', default: '600000' },
     'run-id': { type: 'string' },
     out: { type: 'string', default: 'results' },
+    // label=capture-dir pairs for replay@label lanes, e.g. metamask-open=recordings/metamask-13.57.0/02-open-idle
+    replay: { type: 'string' },
+    'replay-speed': { type: 'string', default: '1' },
+    'replay-max-gap-ms': { type: 'string' },
   },
 });
 
@@ -46,6 +50,9 @@ const options = {
   broadcast: args.broadcast,
   idleMs: Number(args['idle-ms']),
   realtimeMs: Number(args['realtime-ms']),
+  replayCaptures: Object.fromEntries(list(args.replay, []).map(p => { const [k, v] = p.split('='); return [`replay@${k}`, v]; })),
+  replaySpeed: Number(args['replay-speed']),
+  replayMaxGapMs: args['replay-max-gap-ms'] ? Number(args['replay-max-gap-ms']) : undefined,
 };
 const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\..+/, '').replace('T', '-');
 const runId = args['run-id'] ?? `${stamp}-${args.network}`;
@@ -149,7 +156,7 @@ async function runScenario(arm, spec) {
   const ctx = {
     client: arm.client.withScenario(lane),
     reference: arm.target.kind === 'remote' && arm.target.url === cfg.reference.url ? null : arm.reference.withScenario(lane),
-    cfg, fat, options, state: arm.state, target: arm.target,
+    cfg, fat, options, state: arm.state, target: arm.target, lane,
   };
   const startMs = now();
   timeline.write({ type: 'scenario-start', arm: arm.target.id, scenario: lane, startMs });

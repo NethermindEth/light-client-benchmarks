@@ -1,0 +1,14 @@
+{"type":"mark","label":"browser-start","atMs":1795183605224,"sinceStartMs":19}
+{"type":"mark","label":"phase:unlock","atMs":1795183608230,"sinceStartMs":3025}
+{"type":"mark","label":"open-popup","atMs":1795183610088,"sinceStartMs":4883}
+{"type":"mark","label":"unlock","atMs":1795183610693,"sinceStartMs":5488}
+{"type":"mark","label":"home-shown","atMs":1795183611219,"sinceStartMs":6014}
+{"type":"mark","label":"phase:ui:10","atMs":1795183611232,"sinceStartMs":6027}
+{"type":"mark","label":"phase:rabby-custom","atMs":1795183621240,"sinceStartMs":16035}
+{"type":"mark","label":"rabby:open-send","atMs":1795183621299,"sinceStartMs":16094}
+{"type":"mark","label":"rabby:custom-network-tab","atMs":1795183626622,"sinceStartMs":21417}
+{"type":"rpc","seq":1,"startMs":1795183628469,"endMs":1795183628611,"durationMs":142,"sinceStartMs":23264,"origin":"chrome-extension://nlddmcbpnlicpeimkkeejpjkcjifelpk","userAgent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36","batch":false,"request":{"jsonrpc":"2.0","id":0,"method":"eth_getBalance","params":["0x1816fc7a0142ee126e980f3f2dd1479a20e04682","latest"]},"status":200,"response":{"jsonrpc":"2.0","id":0,"result":"0x6f0f280eeb8ee63"},"blocked":false}
+{"type":"mark","label":"phase:ui:120","atMs":1795183636254,"sinceStartMs":31049}
+{"type":"mark","label":"phase:closeui","atMs":1795183756257,"sinceStartMs":151052}
+{"type":"mark","label":"phase:bg:30","atMs":1795183757819,"sinceStartMs":152614}
+{"type":"mark","label":"session-end","atMs":1795183787833,"sinceStartMs":182628}

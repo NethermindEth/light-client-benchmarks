@@ -1,0 +1,11 @@
+import { connect, mmPage, shot, testids, sleep } from './lib.mjs';
+const { browser, extId } = await connect();
+const p = await mmPage(browser, extId);
+await p.click('[data-testid="srp-input-import__srp-note"]');
+await p.keyboard.type(process.env.MM_SRP, { delay: 10 });
+await sleep(1000);
+await p.click('[data-testid="import-srp-confirm"]');
+await sleep(2500);
+console.log(p.url()); console.log((await testids(p)).join('\n'));
+await shot(p, 'step');
+browser.disconnect();
