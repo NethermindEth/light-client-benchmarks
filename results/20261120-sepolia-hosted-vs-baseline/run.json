@@ -1,0 +1,206 @@
+{
+  "runId": "20261120-sepolia-hosted-vs-baseline",
+  "network": "sepolia",
+  "chainId": 11155111,
+  "startedUtc": "2026-11-20T11:17:54.497Z",
+  "options": {
+    "broadcast": true,
+    "idleMs": 300000,
+    "realtimeMs": 180000,
+    "active": [
+      "metamask-open",
+      "kohaku-railgun",
+      "portfolio-fat",
+      "dapp-burst",
+      "metamask-send",
+      "history-lookups",
+      "metamask-open@reopen"
+    ],
+    "passive": [
+      "metamask-idle",
+      "realtime-heads"
+    ]
+  },
+  "host": {
+    "platform": "Windows_NT 10.0.26200",
+    "cpus": 12,
+    "cpuModel": "AMD Ryzen 9 9950X3D 16-Core Processor          ",
+    "memoryGiB": 32
+  },
+  "harnessCommit": "2bf8bb3",
+  "reference": "ethereum-sepolia-rpc.publicnode.com",
+  "fatAccountsGenerated": "2026-11-20T11:01:29.227Z",
+  "targets": [
+    {
+      "id": "nethermind-lc",
+      "label": "Nethermind LC",
+      "description": "Nethermind light client with no hosted accounts: every state read is a proof-backed P2P fetch through the bounded verified caches.",
+      "kind": "docker",
+      "source": {
+        "repo": "NethermindEth/nethermind",
+        "commit": "883a284c37",
+        "dockerfile": "tools/LightClient/Dockerfile"
+      },
+      "image": "lcb/nethermind-lc:883a284c37",
+      "args": [
+        "--network",
+        "sepolia"
+      ],
+      "imageId": "sha256:9cbb85d25801f4e6669d84934a4ab54e8e10ee250694612d51a5f8a0ebdcdaf8",
+      "milestones": {
+        "started": {
+          "atMs": 1795173474753.4946,
+          "sinceStartMs": 0
+        },
+        "container_created": {
+          "atMs": 1795173475322.1816,
+          "sinceStartMs": 569
+        },
+        "http_listening": {
+          "atMs": 1795173475935.924,
+          "sinceStartMs": 1182
+        },
+        "stage_checkpoint": {
+          "atMs": 1795173475936.0356,
+          "sinceStartMs": 1183
+        },
+        "stage_beacon": {
+          "atMs": 1795173478024.18,
+          "sinceStartMs": 3271
+        },
+        "stage_bootstrap": {
+          "atMs": 1795173478556.6304,
+          "sinceStartMs": 3803
+        }
+      },
+      "failed": "did not serve a verified balance before the ready timeout"
+    },
+    {
+      "id": "nethermind-lc-hosted",
+      "label": "Nethermind LC + hosted personal accounts",
+      "description": "Same image with --host-accounts for the wallet's own accounts, so their complete state is downloaded at startup and kept current on every head.",
+      "kind": "docker",
+      "source": {
+        "repo": "NethermindEth/nethermind",
+        "commit": "883a284c37",
+        "dockerfile": "tools/LightClient/Dockerfile"
+      },
+      "image": "lcb/nethermind-lc:883a284c37",
+      "args": [
+        "--network",
+        "sepolia",
+        "--host-accounts",
+        "0x3E6907c62263830Ecb72b1fB60a214Cf8a9d3235,0xb004ADd4372a096d0b57a6821b07B01F5b29BA36"
+      ],
+      "imageId": "sha256:9cbb85d25801f4e6669d84934a4ab54e8e10ee250694612d51a5f8a0ebdcdaf8",
+      "milestones": {
+        "started": {
+          "atMs": 1795173474760.1628,
+          "sinceStartMs": 0
+        },
+        "container_created": {
+          "atMs": 1795173475458.9785,
+          "sinceStartMs": 699
+        },
+        "http_listening": {
+          "atMs": 1795173476051.0383,
+          "sinceStartMs": 1291
+        },
+        "stage_checkpoint": {
+          "atMs": 1795173476051.1414,
+          "sinceStartMs": 1291
+        },
+        "stage_beacon": {
+          "atMs": 1795173477604.414,
+          "sinceStartMs": 2844
+        },
+        "stage_bootstrap": {
+          "atMs": 1795173478663.8325,
+          "sinceStartMs": 3904
+        },
+        "stage_running": {
+          "atMs": 1795173630481.9077,
+          "sinceStartMs": 155722
+        },
+        "rpc_initialized": {
+          "atMs": 1795173630481.9875,
+          "sinceStartMs": 155722
+        },
+        "finalized_head_known": {
+          "atMs": 1795173630482.0107,
+          "sinceStartMs": 155722,
+          "detail": {
+            "block": 12174825
+          }
+        },
+        "first_verified_balance": {
+          "atMs": 1795173672692.615,
+          "sinceStartMs": 197932,
+          "detail": {
+            "balance": "0xb1a2bc2ea27c1d"
+          }
+        },
+        "latest_head_fresh": {
+          "atMs": 1795173672900.9795,
+          "sinceStartMs": 198141,
+          "detail": {
+            "block": 12174919
+          }
+        },
+        "hosted_current:0x3e6907c62263830ecb72b1fb60a214cf8a9d3235": {
+          "atMs": 1795173672901.0837,
+          "sinceStartMs": 198141,
+          "detail": {
+            "block": 12174919,
+            "storageSlots": 0
+          }
+        },
+        "hosted_current:0xb004add4372a096d0b57a6821b07b01f5b29ba36": {
+          "atMs": 1795173672901.0981,
+          "sinceStartMs": 198141,
+          "detail": {
+            "block": 12174919,
+            "storageSlots": 0
+          }
+        },
+        "hosted_all_current": {
+          "atMs": 1795173672901.1123,
+          "sinceStartMs": 198141,
+          "detail": {
+            "accounts": 2
+          }
+        }
+      },
+      "failed": null
+    },
+    {
+      "id": "publicnode",
+      "label": "PublicNode (remote full node)",
+      "description": "Public full-node RPC over the internet. Includes network round trips and provider caches: a reference point for wallets on hosted RPC, not a like-for-like local comparison.",
+      "kind": "remote",
+      "source": null,
+      "url": "ethereum-sepolia-rpc.publicnode.com",
+      "milestones": {
+        "started": {
+          "atMs": 1795173475720.1926,
+          "sinceStartMs": 0
+        },
+        "first_verified_balance": {
+          "atMs": 1795173475779.0718,
+          "sinceStartMs": 59,
+          "detail": {
+            "balance": "0xb1a2bc2ea27c1d"
+          }
+        }
+      },
+      "failed": null
+    }
+  ],
+  "clock": {
+    "host": "pool.ntp.org",
+    "offsetMs": 9455,
+    "rttMs": 38,
+    "samples": 5
+  },
+  "endedUtc": "2026-11-20T11:44:23.600Z"
+}

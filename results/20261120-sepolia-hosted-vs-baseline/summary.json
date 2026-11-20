@@ -1,0 +1,1846 @@
+{
+  "runId": "20261120-sepolia-hosted-vs-baseline",
+  "network": "sepolia",
+  "arms": {
+    "nethermind-lc": {
+      "label": "Nethermind LC",
+      "milestones": {
+        "started": 0,
+        "container_created": 569,
+        "http_listening": 1182,
+        "stage_checkpoint": 1183,
+        "stage_beacon": 3271,
+        "stage_bootstrap": 3803
+      },
+      "failed": "did not serve a verified balance before the ready timeout",
+      "scenarios": {},
+      "requests": {
+        "total": 0,
+        "failed": 0,
+        "startupProbes": 40
+      },
+      "latencyByMethod": {},
+      "latencyByStep": {},
+      "errors": [
+        {
+          "method": "eth_getBalance",
+          "code": "timeout",
+          "message": "The operation was aborted due to timeout",
+          "count": 39
+        },
+        {
+          "method": "eth_getBalance",
+          "code": "transport",
+          "message": "fetch failed",
+          "count": 1
+        }
+      ],
+      "resources": {
+        "cpuAvgPercent": 7.9,
+        "cpuMaxPercent": 77.88,
+        "memMaxMiB": 567,
+        "netRxMiB": 41,
+        "netTxMiB": 74,
+        "peersLast": {},
+        "headLagMedianBlocks": null,
+        "headLagMaxBlocks": null
+      }
+    },
+    "nethermind-lc-hosted": {
+      "label": "Nethermind LC + hosted personal accounts",
+      "milestones": {
+        "started": 0,
+        "container_created": 699,
+        "http_listening": 1291,
+        "stage_checkpoint": 1291,
+        "stage_beacon": 2844,
+        "stage_bootstrap": 3904,
+        "stage_running": 155722,
+        "rpc_initialized": 155722,
+        "finalized_head_known": 155722,
+        "first_verified_balance": 197932,
+        "latest_head_fresh": 198141,
+        "hosted_current:0x3e6907c62263830ecb72b1fb60a214cf8a9d3235": 198141,
+        "hosted_current:0xb004add4372a096d0b57a6821b07b01f5b29ba36": 198141,
+        "hosted_all_current": 198141
+      },
+      "failed": null,
+      "scenarios": {
+        "metamask-open": {
+          "durationMs": 2755,
+          "metrics": {
+            "networkDetectedMs": 9,
+            "latestBlockMs": 221,
+            "balancesShownMs": 292,
+            "portfolioCompleteMs": 2754,
+            "failedRequests": 0,
+            "accounts": 3,
+            "tokenBalances": 24
+          },
+          "notes": [],
+          "error": null
+        },
+        "kohaku-railgun": {
+          "durationMs": 18942,
+          "metrics": {
+            "railgunScanMs": 10782,
+            "historyQueryMs": 13581,
+            "balancesMs": 16538,
+            "shieldReadyMs": 18942,
+            "failedRequests": 0,
+            "railgunLogs": 6,
+            "shieldGas": 1131314
+          },
+          "notes": [],
+          "error": null
+        },
+        "portfolio-fat": {
+          "durationMs": 12683,
+          "metrics": {
+            "accountsMs": 66,
+            "individualBalancesMs": 562,
+            "multicallMs": 581,
+            "historyMs": 9944,
+            "proofsMs": 10238,
+            "crossCheckMs": 12682,
+            "failedRequests": 0,
+            "crossChecked": 9,
+            "crossCheckMismatches": 0
+          },
+          "notes": [],
+          "error": null
+        },
+        "dapp-burst": {
+          "durationMs": 768,
+          "metrics": {
+            "batchMs": 453,
+            "burstMs": 314,
+            "totalMs": 768,
+            "failedRequests": 0,
+            "burstRequests": 50
+          },
+          "notes": [],
+          "error": null
+        },
+        "metamask-send": {
+          "durationMs": 770,
+          "metrics": {},
+          "notes": [],
+          "error": "refusing to sign: gas 207391 exceeds maxGas 30000"
+        },
+        "history-lookups": {
+          "durationMs": 441,
+          "metrics": {
+            "totalMs": 441,
+            "failedRequests": 0,
+            "ownTx": false
+          },
+          "notes": [],
+          "error": null
+        },
+        "metamask-open@reopen": {
+          "durationMs": 73,
+          "metrics": {
+            "networkDetectedMs": 4,
+            "latestBlockMs": 19,
+            "balancesShownMs": 25,
+            "portfolioCompleteMs": 73,
+            "failedRequests": 0,
+            "accounts": 3,
+            "tokenBalances": 24
+          },
+          "notes": [],
+          "error": null
+        },
+        "realtime-heads": {
+          "durationMs": 180297,
+          "metrics": {
+            "durationMs": 180000,
+            "targetHeads": 5,
+            "referenceHeads": 14,
+            "headDelayP50Ms": 34339.7,
+            "headDelayP95Ms": 35286.1,
+            "referenceHeadDelayP50Ms": 933,
+            "missedHeads": 7,
+            "comparedHeads": 9,
+            "targetLogs": 42,
+            "comparedLogs": 34,
+            "missedLogs": 0
+          },
+          "notes": [],
+          "error": null
+        },
+        "metamask-idle": {
+          "durationMs": 300192,
+          "metrics": {
+            "durationMs": 300191,
+            "ticks": 25,
+            "availability": 1,
+            "refreshes": 11,
+            "staleErrors": 0,
+            "headLagMedian": 3,
+            "headLagMax": 9,
+            "tickP50Ms": 80.7,
+            "tickP95Ms": 2551.5
+          },
+          "notes": [],
+          "error": null
+        }
+      },
+      "requests": {
+        "total": 250,
+        "failed": 1,
+        "startupProbes": 20
+      },
+      "latencyByMethod": {
+        "batch[16]": {
+          "count": 1,
+          "p50": 452.7,
+          "p90": 452.7,
+          "p99": 452.7,
+          "max": 453,
+          "failed": 0
+        },
+        "eth_blockNumber": {
+          "count": 31,
+          "p50": 18.2,
+          "p90": 681.1,
+          "p99": 818.9,
+          "max": 819,
+          "failed": 0
+        },
+        "eth_call": {
+          "count": 104,
+          "p50": 61.7,
+          "p90": 916.3,
+          "p99": 2528.3,
+          "max": 2581,
+          "failed": 0
+        },
+        "eth_chainId": {
+          "count": 5,
+          "p50": 17.8,
+          "p90": 681.6,
+          "p99": 681.6,
+          "max": 682,
+          "failed": 0
+        },
+        "eth_estimateGas": {
+          "count": 2,
+          "p50": 17.1,
+          "p90": 17.1,
+          "p99": 17.1,
+          "max": 17,
+          "failed": 0
+        },
+        "eth_feeHistory": {
+          "count": 3,
+          "p50": 55.2,
+          "p90": 1843,
+          "p99": 1843,
+          "max": 1843,
+          "failed": 0
+        },
+        "eth_gasPrice": {
+          "count": 2,
+          "p50": 132.8,
+          "p90": 132.8,
+          "p99": 132.8,
+          "max": 133,
+          "failed": 0
+        },
+        "eth_getBalance": {
+          "count": 41,
+          "p50": 6.4,
+          "p90": 109.1,
+          "p99": 681.5,
+          "max": 682,
+          "failed": 0
+        },
+        "eth_getBlockByNumber": {
+          "count": 17,
+          "p50": 46.4,
+          "p90": 211.5,
+          "p99": 733.7,
+          "max": 734,
+          "failed": 0
+        },
+        "eth_getBlockReceipts": {
+          "count": 1,
+          "p50": 64.6,
+          "p90": 64.6,
+          "p99": 64.6,
+          "max": 65,
+          "failed": 0
+        },
+        "eth_getBlockTransactionCountByNumber": {
+          "count": 1,
+          "p50": 142.4,
+          "p90": 142.4,
+          "p99": 142.4,
+          "max": 142,
+          "failed": 0
+        },
+        "eth_getCode": {
+          "count": 11,
+          "p50": 12.4,
+          "p90": 65.1,
+          "p99": 68,
+          "max": 68,
+          "failed": 0
+        },
+        "eth_getLogs": {
+          "count": 11,
+          "p50": 1250.7,
+          "p90": 4641.7,
+          "p99": 4707.9,
+          "max": 4708,
+          "failed": 0
+        },
+        "eth_getProof": {
+          "count": 2,
+          "p50": 238.4,
+          "p90": 238.4,
+          "p99": 238.4,
+          "max": 238,
+          "failed": 0
+        },
+        "eth_getTransactionByHash": {
+          "count": 1,
+          "p50": 55.1,
+          "p90": 55.1,
+          "p99": 55.1,
+          "max": 55,
+          "failed": 0
+        },
+        "eth_getTransactionCount": {
+          "count": 9,
+          "p50": 58.7,
+          "p90": 71,
+          "p99": 71,
+          "max": 71,
+          "failed": 1
+        },
+        "eth_getTransactionReceipt": {
+          "count": 1,
+          "p50": 109.3,
+          "p90": 109.3,
+          "p99": 109.3,
+          "max": 109,
+          "failed": 0
+        },
+        "eth_maxPriorityFeePerGas": {
+          "count": 2,
+          "p50": 59.4,
+          "p90": 59.4,
+          "p99": 59.4,
+          "max": 59,
+          "failed": 0
+        },
+        "eth_subscribe": {
+          "count": 2,
+          "p50": 26.3,
+          "p90": 26.3,
+          "p99": 26.3,
+          "max": 26,
+          "failed": 0
+        },
+        "net_version": {
+          "count": 2,
+          "p50": 8.2,
+          "p90": 8.2,
+          "p99": 8.2,
+          "max": 8,
+          "failed": 0
+        }
+      },
+      "latencyByStep": {
+        "dapp-burst / burst-eth_call": {
+          "count": 48,
+          "p50": 59.9,
+          "p90": 264.4,
+          "p99": 311.1,
+          "max": 311,
+          "failed": 0
+        },
+        "dapp-burst / eth_chainId": {
+          "count": 1,
+          "p50": 22.4,
+          "p90": 22.4,
+          "p99": 22.4,
+          "max": 22,
+          "failed": 0
+        },
+        "dapp-burst / eth_getBlockByNumber": {
+          "count": 1,
+          "p50": 22.3,
+          "p90": 22.3,
+          "p99": 22.3,
+          "max": 22,
+          "failed": 0
+        },
+        "dapp-burst / token-metadata-batch": {
+          "count": 1,
+          "p50": 452.7,
+          "p90": 452.7,
+          "p99": 452.7,
+          "max": 453,
+          "failed": 0
+        },
+        "history-lookups / block-receipts": {
+          "count": 1,
+          "p50": 64.6,
+          "p90": 64.6,
+          "p99": 64.6,
+          "max": 65,
+          "failed": 0
+        },
+        "history-lookups / block-with-txs": {
+          "count": 1,
+          "p50": 169.1,
+          "p90": 169.1,
+          "p99": 169.1,
+          "max": 169,
+          "failed": 0
+        },
+        "history-lookups / eth_blockNumber": {
+          "count": 1,
+          "p50": 19.4,
+          "p90": 19.4,
+          "p99": 19.4,
+          "max": 19,
+          "failed": 0
+        },
+        "history-lookups / eth_getBlockTransactionCountByNumber": {
+          "count": 1,
+          "p50": 142.4,
+          "p90": 142.4,
+          "p99": 142.4,
+          "max": 142,
+          "failed": 0
+        },
+        "history-lookups / finalized-balance": {
+          "count": 1,
+          "p50": 50.5,
+          "p90": 50.5,
+          "p99": 50.5,
+          "max": 51,
+          "failed": 0
+        },
+        "history-lookups / historical-balance-30": {
+          "count": 1,
+          "p50": 49.6,
+          "p90": 49.6,
+          "p99": 49.6,
+          "max": 50,
+          "failed": 0
+        },
+        "history-lookups / historical-balance-8": {
+          "count": 1,
+          "p50": 93.3,
+          "p90": 93.3,
+          "p99": 93.3,
+          "max": 93,
+          "failed": 0
+        },
+        "history-lookups / receipt": {
+          "count": 1,
+          "p50": 109.3,
+          "p90": 109.3,
+          "p99": 109.3,
+          "max": 109,
+          "failed": 0
+        },
+        "history-lookups / tx-by-hash": {
+          "count": 1,
+          "p50": 55.1,
+          "p90": 55.1,
+          "p99": 55.1,
+          "max": 55,
+          "failed": 0
+        },
+        "kohaku-railgun / ENS reverse resolution (universal resolver)": {
+          "count": 1,
+          "p50": 1939.1,
+          "p90": 1939.1,
+          "p99": 1939.1,
+          "max": 1939,
+          "failed": 0
+        },
+        "kohaku-railgun / ERC-20 balanceOf": {
+          "count": 3,
+          "p50": 19.1,
+          "p90": 157.4,
+          "p99": 157.4,
+          "max": 157,
+          "failed": 0
+        },
+        "kohaku-railgun / Railgun merkle rootHistory": {
+          "count": 1,
+          "p50": 392.1,
+          "p90": 392.1,
+          "p99": 392.1,
+          "max": 392,
+          "failed": 0
+        },
+        "kohaku-railgun / eth-balance": {
+          "count": 1,
+          "p50": 11,
+          "p90": 11,
+          "p99": 11,
+          "max": 11,
+          "failed": 0
+        },
+        "kohaku-railgun / eth_blockNumber": {
+          "count": 1,
+          "p50": 3.7,
+          "p90": 3.7,
+          "p99": 3.7,
+          "max": 4,
+          "failed": 0
+        },
+        "kohaku-railgun / eth_chainId": {
+          "count": 1,
+          "p50": 17.8,
+          "p90": 17.8,
+          "p99": 17.8,
+          "max": 18,
+          "failed": 0
+        },
+        "kohaku-railgun / fee-base": {
+          "count": 1,
+          "p50": 5,
+          "p90": 5,
+          "p99": 5,
+          "max": 5,
+          "failed": 0
+        },
+        "kohaku-railgun / fee-tip": {
+          "count": 1,
+          "p50": 59.4,
+          "p90": 59.4,
+          "p99": 59.4,
+          "max": 59,
+          "failed": 0
+        },
+        "kohaku-railgun / privacy-pools-history": {
+          "count": 1,
+          "p50": 2799.1,
+          "p90": 2799.1,
+          "p99": 2799.1,
+          "max": 2799,
+          "failed": 0
+        },
+        "kohaku-railgun / railgun-log-scan": {
+          "count": 8,
+          "p50": 1175,
+          "p90": 2430.8,
+          "p99": 2430.8,
+          "max": 2431,
+          "failed": 0
+        },
+        "kohaku-railgun / registry lookup (account)": {
+          "count": 2,
+          "p50": 183.8,
+          "p90": 183.8,
+          "p99": 183.8,
+          "max": 184,
+          "failed": 0
+        },
+        "kohaku-railgun / registry lookup (account, index)": {
+          "count": 1,
+          "p50": 181.8,
+          "p90": 181.8,
+          "p99": 181.8,
+          "max": 182,
+          "failed": 0
+        },
+        "kohaku-railgun / shield-estimate": {
+          "count": 1,
+          "p50": 17.1,
+          "p90": 17.1,
+          "p99": 17.1,
+          "max": 17,
+          "failed": 0
+        },
+        "kohaku-railgun / shield-simulate": {
+          "count": 1,
+          "p50": 2326.5,
+          "p90": 2326.5,
+          "p99": 2326.5,
+          "max": 2327,
+          "failed": 0
+        },
+        "metamask-idle / block-tracker": {
+          "count": 25,
+          "p50": 18.2,
+          "p90": 782.1,
+          "p99": 818.9,
+          "max": 819,
+          "failed": 0
+        },
+        "metamask-idle / refresh-balance": {
+          "count": 22,
+          "p50": 4.6,
+          "p90": 32.9,
+          "p99": 48.7,
+          "max": 49,
+          "failed": 0
+        },
+        "metamask-idle / refresh-block": {
+          "count": 11,
+          "p50": 50.1,
+          "p90": 120.8,
+          "p99": 733.7,
+          "max": 734,
+          "failed": 0
+        },
+        "metamask-idle / refresh-tokens": {
+          "count": 11,
+          "p50": 917.5,
+          "p90": 1756.9,
+          "p99": 2581,
+          "max": 2581,
+          "failed": 0
+        },
+        "metamask-open / 7702-delegation-check": {
+          "count": 3,
+          "p50": 12.6,
+          "p90": 68,
+          "p99": 68,
+          "max": 68,
+          "failed": 0
+        },
+        "metamask-open / account-balance": {
+          "count": 3,
+          "p50": 6.4,
+          "p90": 67.3,
+          "p99": 67.3,
+          "max": 67,
+          "failed": 0
+        },
+        "metamask-open / block-tracker": {
+          "count": 1,
+          "p50": 7.4,
+          "p90": 7.4,
+          "p99": 7.4,
+          "max": 7,
+          "failed": 0
+        },
+        "metamask-open / eip1559-detect": {
+          "count": 1,
+          "p50": 211.5,
+          "p90": 211.5,
+          "p99": 211.5,
+          "max": 212,
+          "failed": 0
+        },
+        "metamask-open / eth_chainId": {
+          "count": 1,
+          "p50": 9.3,
+          "p90": 9.3,
+          "p99": 9.3,
+          "max": 9,
+          "failed": 0
+        },
+        "metamask-open / gas-fee-estimate": {
+          "count": 2,
+          "p50": 1843,
+          "p90": 1843,
+          "p99": 1843,
+          "max": 1843,
+          "failed": 0
+        },
+        "metamask-open / net_version": {
+          "count": 1,
+          "p50": 8.2,
+          "p90": 8.2,
+          "p99": 8.2,
+          "max": 8,
+          "failed": 0
+        },
+        "metamask-open / token-balances-multicall3": {
+          "count": 1,
+          "p50": 2528.3,
+          "p90": 2528.3,
+          "p99": 2528.3,
+          "max": 2528,
+          "failed": 0
+        },
+        "metamask-open@reopen / 7702-delegation-check": {
+          "count": 3,
+          "p50": 5.4,
+          "p90": 5.6,
+          "p99": 5.6,
+          "max": 6,
+          "failed": 0
+        },
+        "metamask-open@reopen / account-balance": {
+          "count": 3,
+          "p50": 5.4,
+          "p90": 5.7,
+          "p99": 5.7,
+          "max": 6,
+          "failed": 0
+        },
+        "metamask-open@reopen / block-tracker": {
+          "count": 1,
+          "p50": 15.5,
+          "p90": 15.5,
+          "p99": 15.5,
+          "max": 16,
+          "failed": 0
+        },
+        "metamask-open@reopen / eip1559-detect": {
+          "count": 1,
+          "p50": 14.9,
+          "p90": 14.9,
+          "p99": 14.9,
+          "max": 15,
+          "failed": 0
+        },
+        "metamask-open@reopen / eth_chainId": {
+          "count": 1,
+          "p50": 3.4,
+          "p90": 3.4,
+          "p99": 3.4,
+          "max": 3,
+          "failed": 0
+        },
+        "metamask-open@reopen / gas-fee-estimate": {
+          "count": 2,
+          "p50": 52.7,
+          "p90": 52.7,
+          "p99": 52.7,
+          "max": 53,
+          "failed": 0
+        },
+        "metamask-open@reopen / net_version": {
+          "count": 1,
+          "p50": 3.3,
+          "p90": 3.3,
+          "p99": 3.3,
+          "max": 3,
+          "failed": 0
+        },
+        "metamask-open@reopen / token-balances-multicall3": {
+          "count": 1,
+          "p50": 6.1,
+          "p90": 6.1,
+          "p99": 6.1,
+          "max": 6,
+          "failed": 0
+        },
+        "metamask-send / base-fee": {
+          "count": 1,
+          "p50": 9,
+          "p90": 9,
+          "p99": 9,
+          "max": 9,
+          "failed": 0
+        },
+        "metamask-send / block-tracker": {
+          "count": 1,
+          "p50": 681.1,
+          "p90": 681.1,
+          "p99": 681.1,
+          "max": 681,
+          "failed": 0
+        },
+        "metamask-send / estimate-gas": {
+          "count": 1,
+          "p50": 10.9,
+          "p90": 10.9,
+          "p99": 10.9,
+          "max": 11,
+          "failed": 0
+        },
+        "metamask-send / eth_chainId": {
+          "count": 1,
+          "p50": 681.6,
+          "p90": 681.6,
+          "p99": 681.6,
+          "max": 682,
+          "failed": 0
+        },
+        "metamask-send / fee-history": {
+          "count": 1,
+          "p50": 55.2,
+          "p90": 55.2,
+          "p99": 55.2,
+          "max": 55,
+          "failed": 0
+        },
+        "metamask-send / nonce (latest block number)": {
+          "count": 1,
+          "p50": 9.4,
+          "p90": 9.4,
+          "p99": 9.4,
+          "max": 9,
+          "failed": 0
+        },
+        "metamask-send / pending-nonce (viem/ethers default)": {
+          "count": 0,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "max": null,
+          "failed": 1
+        },
+        "metamask-send / priority-fee": {
+          "count": 1,
+          "p50": 9.7,
+          "p90": 9.7,
+          "p99": 9.7,
+          "max": 10,
+          "failed": 0
+        },
+        "metamask-send / recipient-code-check": {
+          "count": 1,
+          "p50": 9.5,
+          "p90": 9.5,
+          "p99": 9.5,
+          "max": 10,
+          "failed": 0
+        },
+        "metamask-send / sender-balance": {
+          "count": 1,
+          "p50": 681.5,
+          "p90": 681.5,
+          "p99": 681.5,
+          "max": 682,
+          "failed": 0
+        },
+        "portfolio-fat / balanceOf-individual": {
+          "count": 32,
+          "p50": 59,
+          "p90": 65.9,
+          "p99": 163.9,
+          "max": 164,
+          "failed": 0
+        },
+        "portfolio-fat / balanceOf-multicall3": {
+          "count": 1,
+          "p50": 18.1,
+          "p90": 18.1,
+          "p99": 18.1,
+          "max": 18,
+          "failed": 0
+        },
+        "portfolio-fat / cross-check": {
+          "count": 9,
+          "p50": 109.1,
+          "p90": 1565.9,
+          "p99": 1565.9,
+          "max": 1566,
+          "failed": 0
+        },
+        "portfolio-fat / eth_blockNumber": {
+          "count": 1,
+          "p50": 13.9,
+          "p90": 13.9,
+          "p99": 13.9,
+          "max": 14,
+          "failed": 0
+        },
+        "portfolio-fat / eth_getProof-token": {
+          "count": 1,
+          "p50": 238.4,
+          "p90": 238.4,
+          "p99": 238.4,
+          "max": 238,
+          "failed": 0
+        },
+        "portfolio-fat / eth_getProof-wallet": {
+          "count": 1,
+          "p50": 55.4,
+          "p90": 55.4,
+          "p99": 55.4,
+          "max": 55,
+          "failed": 0
+        },
+        "portfolio-fat / fat-eoa-balance": {
+          "count": 4,
+          "p50": 62.2,
+          "p90": 65.1,
+          "p99": 65.1,
+          "max": 65,
+          "failed": 0
+        },
+        "portfolio-fat / fat-eoa-code": {
+          "count": 4,
+          "p50": 61.9,
+          "p90": 65.1,
+          "p99": 65.1,
+          "max": 65,
+          "failed": 0
+        },
+        "portfolio-fat / fat-eoa-nonce": {
+          "count": 4,
+          "p50": 62.1,
+          "p90": 65.2,
+          "p99": 65.2,
+          "max": 65,
+          "failed": 0
+        },
+        "portfolio-fat / incoming-transfers-512": {
+          "count": 1,
+          "p50": 4707.9,
+          "p90": 4707.9,
+          "p99": 4707.9,
+          "max": 4708,
+          "failed": 0
+        },
+        "portfolio-fat / token-transfers-128": {
+          "count": 1,
+          "p50": 4641.7,
+          "p90": 4641.7,
+          "p99": 4641.7,
+          "max": 4642,
+          "failed": 0
+        },
+        "realtime-heads / logs-target": {
+          "count": 1,
+          "p50": 9.2,
+          "p90": 9.2,
+          "p99": 9.2,
+          "max": 9,
+          "failed": 0
+        },
+        "realtime-heads / newHeads-target": {
+          "count": 1,
+          "p50": 26.3,
+          "p90": 26.3,
+          "p99": 26.3,
+          "max": 26,
+          "failed": 0
+        }
+      },
+      "errors": [
+        {
+          "method": "eth_getBalance",
+          "code": "-32001",
+          "message": "A fresh authenticated optimistic execution head is unavailable; retry after consensus sync.",
+          "count": 13
+        },
+        {
+          "method": "eth_getBalance",
+          "code": "timeout",
+          "message": "The operation was aborted due to timeout",
+          "count": 5
+        },
+        {
+          "method": "eth_getBalance",
+          "code": "transport",
+          "message": "fetch failed",
+          "count": 1
+        },
+        {
+          "method": "eth_getTransactionCount",
+          "code": "-32001",
+          "message": "Pending state cannot be authenticated from execution peers.",
+          "count": 1
+        }
+      ],
+      "resources": {
+        "cpuAvgPercent": 9.6,
+        "cpuMaxPercent": 61.97,
+        "memMaxMiB": 669,
+        "netRxMiB": 121,
+        "netTxMiB": 86,
+        "peersLast": {
+          "beacon": 10,
+          "execution": 16,
+          "snap": 11
+        },
+        "headLagMedianBlocks": 3,
+        "headLagMaxBlocks": 93
+      }
+    },
+    "publicnode": {
+      "label": "PublicNode (remote full node)",
+      "milestones": {
+        "started": 0,
+        "first_verified_balance": 59
+      },
+      "failed": null,
+      "scenarios": {
+        "metamask-open": {
+          "durationMs": 432,
+          "metrics": {
+            "networkDetectedMs": 81,
+            "latestBlockMs": 259,
+            "balancesShownMs": 330,
+            "portfolioCompleteMs": 432,
+            "failedRequests": 0,
+            "accounts": 3,
+            "tokenBalances": 24
+          },
+          "notes": [],
+          "error": null
+        },
+        "kohaku-railgun": {
+          "durationMs": 2101,
+          "metrics": {
+            "railgunScanMs": 896,
+            "historyQueryMs": 979,
+            "balancesMs": 1833,
+            "shieldReadyMs": 2101,
+            "failedRequests": 1,
+            "railgunLogs": 6,
+            "shieldGas": 1129690
+          },
+          "notes": [
+            "4444: pruned history unavailable"
+          ],
+          "error": null
+        },
+        "portfolio-fat": {
+          "durationMs": 1220,
+          "metrics": {
+            "accountsMs": 165,
+            "individualBalancesMs": 738,
+            "multicallMs": 817,
+            "historyMs": 1024,
+            "proofsMs": 1220,
+            "crossCheckMs": 1220,
+            "failedRequests": 1,
+            "crossChecked": 0,
+            "crossCheckMismatches": 0
+          },
+          "notes": [
+            "-32701: Please specify an address in your request or, to remove restrictions, order a dedicated full node here: https://www.allnodes.com/eth/host"
+          ],
+          "error": null
+        },
+        "dapp-burst": {
+          "durationMs": 283,
+          "metrics": {
+            "batchMs": 80,
+            "burstMs": 203,
+            "totalMs": 283,
+            "failedRequests": 0,
+            "burstRequests": 50
+          },
+          "notes": [],
+          "error": null
+        },
+        "metamask-send": {
+          "durationMs": 352,
+          "metrics": {
+            "preparedMs": 352,
+            "failedRequests": 0,
+            "broadcast": false
+          },
+          "notes": [
+            "target has send disabled: dry run"
+          ],
+          "error": null
+        },
+        "history-lookups": {
+          "durationMs": 301,
+          "metrics": {
+            "totalMs": 300,
+            "failedRequests": 0,
+            "ownTx": false
+          },
+          "notes": [],
+          "error": null
+        },
+        "metamask-open@reopen": {
+          "durationMs": 347,
+          "metrics": {
+            "networkDetectedMs": 73,
+            "latestBlockMs": 209,
+            "balancesShownMs": 269,
+            "portfolioCompleteMs": 347,
+            "failedRequests": 0,
+            "accounts": 3,
+            "tokenBalances": 24
+          },
+          "notes": [],
+          "error": null
+        },
+        "realtime-heads": {
+          "durationMs": 180238,
+          "metrics": {
+            "durationMs": 180000,
+            "targetHeads": 14,
+            "referenceHeads": 0,
+            "headDelayP50Ms": 933.2,
+            "headDelayP95Ms": 1916.6,
+            "referenceHeadDelayP50Ms": null,
+            "missedHeads": 0,
+            "comparedHeads": 0,
+            "targetLogs": 52,
+            "comparedLogs": 0,
+            "missedLogs": 0
+          },
+          "notes": [],
+          "error": null
+        },
+        "metamask-idle": {
+          "durationMs": 300204,
+          "metrics": {
+            "durationMs": 300204,
+            "ticks": 25,
+            "availability": 1,
+            "refreshes": 19,
+            "staleErrors": 0,
+            "headLagMedian": null,
+            "headLagMax": null,
+            "tickP50Ms": 216.1,
+            "tickP95Ms": 288.9
+          },
+          "notes": [],
+          "error": null
+        }
+      },
+      "requests": {
+        "total": 273,
+        "failed": 2,
+        "startupProbes": 1
+      },
+      "latencyByMethod": {
+        "batch[16]": {
+          "count": 1,
+          "p50": 78.9,
+          "p90": 78.9,
+          "p99": 78.9,
+          "max": 79,
+          "failed": 0
+        },
+        "eth_blockNumber": {
+          "count": 31,
+          "p50": 67.5,
+          "p90": 139.4,
+          "p99": 152.4,
+          "max": 152,
+          "failed": 0
+        },
+        "eth_call": {
+          "count": 111,
+          "p50": 136.9,
+          "p90": 182.1,
+          "p99": 196.4,
+          "max": 200,
+          "failed": 0
+        },
+        "eth_chainId": {
+          "count": 5,
+          "p50": 75,
+          "p90": 88.5,
+          "p99": 88.5,
+          "max": 89,
+          "failed": 0
+        },
+        "eth_estimateGas": {
+          "count": 2,
+          "p50": 134.3,
+          "p90": 134.3,
+          "p99": 134.3,
+          "max": 134,
+          "failed": 0
+        },
+        "eth_feeHistory": {
+          "count": 3,
+          "p50": 137.7,
+          "p90": 162.4,
+          "p99": 162.4,
+          "max": 162,
+          "failed": 0
+        },
+        "eth_gasPrice": {
+          "count": 2,
+          "p50": 170,
+          "p90": 170,
+          "p99": 170,
+          "max": 170,
+          "failed": 0
+        },
+        "eth_getBalance": {
+          "count": 53,
+          "p50": 139.5,
+          "p90": 156.2,
+          "p99": 176.3,
+          "max": 176,
+          "failed": 0
+        },
+        "eth_getBlockByNumber": {
+          "count": 25,
+          "p50": 78.8,
+          "p90": 169.8,
+          "p99": 242.9,
+          "max": 243,
+          "failed": 0
+        },
+        "eth_getBlockReceipts": {
+          "count": 1,
+          "p50": 89.7,
+          "p90": 89.7,
+          "p99": 89.7,
+          "max": 90,
+          "failed": 0
+        },
+        "eth_getBlockTransactionCountByNumber": {
+          "count": 1,
+          "p50": 69.1,
+          "p90": 69.1,
+          "p99": 69.1,
+          "max": 69,
+          "failed": 0
+        },
+        "eth_getCode": {
+          "count": 11,
+          "p50": 141.9,
+          "p90": 164.7,
+          "p99": 171.7,
+          "max": 172,
+          "failed": 0
+        },
+        "eth_getLogs": {
+          "count": 9,
+          "p50": 89.8,
+          "p90": 111.3,
+          "p99": 111.3,
+          "max": 111,
+          "failed": 2
+        },
+        "eth_getProof": {
+          "count": 2,
+          "p50": 104.9,
+          "p90": 104.9,
+          "p99": 104.9,
+          "max": 105,
+          "failed": 0
+        },
+        "eth_getTransactionByHash": {
+          "count": 1,
+          "p50": 70.6,
+          "p90": 70.6,
+          "p99": 70.6,
+          "max": 71,
+          "failed": 0
+        },
+        "eth_getTransactionCount": {
+          "count": 6,
+          "p50": 140.9,
+          "p90": 149.8,
+          "p99": 149.8,
+          "max": 150,
+          "failed": 0
+        },
+        "eth_getTransactionReceipt": {
+          "count": 1,
+          "p50": 70,
+          "p90": 70,
+          "p99": 70,
+          "max": 70,
+          "failed": 0
+        },
+        "eth_maxPriorityFeePerGas": {
+          "count": 2,
+          "p50": 139.9,
+          "p90": 139.9,
+          "p99": 139.9,
+          "max": 140,
+          "failed": 0
+        },
+        "eth_subscribe": {
+          "count": 2,
+          "p50": 126.4,
+          "p90": 126.4,
+          "p99": 126.4,
+          "max": 126,
+          "failed": 0
+        },
+        "net_version": {
+          "count": 2,
+          "p50": 75.9,
+          "p90": 75.9,
+          "p99": 75.9,
+          "max": 76,
+          "failed": 0
+        }
+      },
+      "latencyByStep": {
+        "dapp-burst / burst-eth_call": {
+          "count": 48,
+          "p50": 175.1,
+          "p90": 192.4,
+          "p99": 200.1,
+          "max": 200,
+          "failed": 0
+        },
+        "dapp-burst / eth_chainId": {
+          "count": 1,
+          "p50": 75,
+          "p90": 75,
+          "p99": 75,
+          "max": 75,
+          "failed": 0
+        },
+        "dapp-burst / eth_getBlockByNumber": {
+          "count": 1,
+          "p50": 67.5,
+          "p90": 67.5,
+          "p99": 67.5,
+          "max": 68,
+          "failed": 0
+        },
+        "dapp-burst / token-metadata-batch": {
+          "count": 1,
+          "p50": 78.9,
+          "p90": 78.9,
+          "p99": 78.9,
+          "max": 79,
+          "failed": 0
+        },
+        "history-lookups / block-receipts": {
+          "count": 1,
+          "p50": 89.7,
+          "p90": 89.7,
+          "p99": 89.7,
+          "max": 90,
+          "failed": 0
+        },
+        "history-lookups / block-with-txs": {
+          "count": 1,
+          "p50": 72.7,
+          "p90": 72.7,
+          "p99": 72.7,
+          "max": 73,
+          "failed": 0
+        },
+        "history-lookups / eth_blockNumber": {
+          "count": 1,
+          "p50": 66.8,
+          "p90": 66.8,
+          "p99": 66.8,
+          "max": 67,
+          "failed": 0
+        },
+        "history-lookups / eth_getBlockTransactionCountByNumber": {
+          "count": 1,
+          "p50": 69.1,
+          "p90": 69.1,
+          "p99": 69.1,
+          "max": 69,
+          "failed": 0
+        },
+        "history-lookups / finalized-balance": {
+          "count": 1,
+          "p50": 78.5,
+          "p90": 78.5,
+          "p99": 78.5,
+          "max": 79,
+          "failed": 0
+        },
+        "history-lookups / historical-balance-30": {
+          "count": 1,
+          "p50": 72.2,
+          "p90": 72.2,
+          "p99": 72.2,
+          "max": 72,
+          "failed": 0
+        },
+        "history-lookups / historical-balance-8": {
+          "count": 1,
+          "p50": 69.8,
+          "p90": 69.8,
+          "p99": 69.8,
+          "max": 70,
+          "failed": 0
+        },
+        "history-lookups / receipt": {
+          "count": 1,
+          "p50": 70,
+          "p90": 70,
+          "p99": 70,
+          "max": 70,
+          "failed": 0
+        },
+        "history-lookups / tx-by-hash": {
+          "count": 1,
+          "p50": 70.6,
+          "p90": 70.6,
+          "p99": 70.6,
+          "max": 71,
+          "failed": 0
+        },
+        "kohaku-railgun / ENS reverse resolution (universal resolver)": {
+          "count": 1,
+          "p50": 93.7,
+          "p90": 93.7,
+          "p99": 93.7,
+          "max": 94,
+          "failed": 0
+        },
+        "kohaku-railgun / ERC-20 balanceOf": {
+          "count": 3,
+          "p50": 85.6,
+          "p90": 86.9,
+          "p99": 86.9,
+          "max": 87,
+          "failed": 0
+        },
+        "kohaku-railgun / Railgun merkle rootHistory": {
+          "count": 1,
+          "p50": 87.1,
+          "p90": 87.1,
+          "p99": 87.1,
+          "max": 87,
+          "failed": 0
+        },
+        "kohaku-railgun / eth-balance": {
+          "count": 1,
+          "p50": 176.3,
+          "p90": 176.3,
+          "p99": 176.3,
+          "max": 176,
+          "failed": 0
+        },
+        "kohaku-railgun / eth_blockNumber": {
+          "count": 1,
+          "p50": 73.9,
+          "p90": 73.9,
+          "p99": 73.9,
+          "max": 74,
+          "failed": 0
+        },
+        "kohaku-railgun / eth_chainId": {
+          "count": 1,
+          "p50": 88.5,
+          "p90": 88.5,
+          "p99": 88.5,
+          "max": 89,
+          "failed": 0
+        },
+        "kohaku-railgun / fee-base": {
+          "count": 1,
+          "p50": 78.6,
+          "p90": 78.6,
+          "p99": 78.6,
+          "max": 79,
+          "failed": 0
+        },
+        "kohaku-railgun / fee-tip": {
+          "count": 1,
+          "p50": 81.2,
+          "p90": 81.2,
+          "p99": 81.2,
+          "max": 81,
+          "failed": 0
+        },
+        "kohaku-railgun / privacy-pools-history": {
+          "count": 0,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "max": null,
+          "failed": 1
+        },
+        "kohaku-railgun / railgun-log-scan": {
+          "count": 8,
+          "p50": 91.1,
+          "p90": 111.3,
+          "p99": 111.3,
+          "max": 111,
+          "failed": 0
+        },
+        "kohaku-railgun / registry lookup (account)": {
+          "count": 2,
+          "p50": 86.9,
+          "p90": 86.9,
+          "p99": 86.9,
+          "max": 87,
+          "failed": 0
+        },
+        "kohaku-railgun / registry lookup (account, index)": {
+          "count": 1,
+          "p50": 70.8,
+          "p90": 70.8,
+          "p99": 70.8,
+          "max": 71,
+          "failed": 0
+        },
+        "kohaku-railgun / shield-estimate": {
+          "count": 1,
+          "p50": 98.9,
+          "p90": 98.9,
+          "p99": 98.9,
+          "max": 99,
+          "failed": 0
+        },
+        "kohaku-railgun / shield-simulate": {
+          "count": 1,
+          "p50": 87.2,
+          "p90": 87.2,
+          "p99": 87.2,
+          "max": 87,
+          "failed": 0
+        },
+        "metamask-idle / block-tracker": {
+          "count": 25,
+          "p50": 69,
+          "p90": 139.4,
+          "p99": 152.4,
+          "max": 152,
+          "failed": 0
+        },
+        "metamask-idle / refresh-balance": {
+          "count": 38,
+          "p50": 142.7,
+          "p90": 157.5,
+          "p99": 162.4,
+          "max": 162,
+          "failed": 0
+        },
+        "metamask-idle / refresh-block": {
+          "count": 19,
+          "p50": 78.8,
+          "p90": 169.8,
+          "p99": 242.9,
+          "max": 243,
+          "failed": 0
+        },
+        "metamask-idle / refresh-tokens": {
+          "count": 19,
+          "p50": 147.4,
+          "p90": 159.7,
+          "p99": 161.9,
+          "max": 162,
+          "failed": 0
+        },
+        "metamask-open / 7702-delegation-check": {
+          "count": 3,
+          "p50": 164.7,
+          "p90": 171.7,
+          "p99": 171.7,
+          "max": 172,
+          "failed": 0
+        },
+        "metamask-open / account-balance": {
+          "count": 3,
+          "p50": 67.9,
+          "p90": 70.1,
+          "p99": 70.1,
+          "max": 70,
+          "failed": 0
+        },
+        "metamask-open / block-tracker": {
+          "count": 1,
+          "p50": 61.9,
+          "p90": 61.9,
+          "p99": 61.9,
+          "max": 62,
+          "failed": 0
+        },
+        "metamask-open / eip1559-detect": {
+          "count": 1,
+          "p50": 178,
+          "p90": 178,
+          "p99": 178,
+          "max": 178,
+          "failed": 0
+        },
+        "metamask-open / eth_chainId": {
+          "count": 1,
+          "p50": 80.7,
+          "p90": 80.7,
+          "p99": 80.7,
+          "max": 81,
+          "failed": 0
+        },
+        "metamask-open / gas-fee-estimate": {
+          "count": 2,
+          "p50": 170,
+          "p90": 170,
+          "p99": 170,
+          "max": 170,
+          "failed": 0
+        },
+        "metamask-open / net_version": {
+          "count": 1,
+          "p50": 75.9,
+          "p90": 75.9,
+          "p99": 75.9,
+          "max": 76,
+          "failed": 0
+        },
+        "metamask-open / token-balances-multicall3": {
+          "count": 1,
+          "p50": 171.1,
+          "p90": 171.1,
+          "p99": 171.1,
+          "max": 171,
+          "failed": 0
+        },
+        "metamask-open@reopen / 7702-delegation-check": {
+          "count": 3,
+          "p50": 136.6,
+          "p90": 136.9,
+          "p99": 136.9,
+          "max": 137,
+          "failed": 0
+        },
+        "metamask-open@reopen / account-balance": {
+          "count": 3,
+          "p50": 55.2,
+          "p90": 60.2,
+          "p99": 60.2,
+          "max": 60,
+          "failed": 0
+        },
+        "metamask-open@reopen / block-tracker": {
+          "count": 1,
+          "p50": 51.6,
+          "p90": 51.6,
+          "p99": 51.6,
+          "max": 52,
+          "failed": 0
+        },
+        "metamask-open@reopen / eip1559-detect": {
+          "count": 1,
+          "p50": 135.5,
+          "p90": 135.5,
+          "p99": 135.5,
+          "max": 136,
+          "failed": 0
+        },
+        "metamask-open@reopen / eth_chainId": {
+          "count": 1,
+          "p50": 73.1,
+          "p90": 73.1,
+          "p99": 73.1,
+          "max": 73,
+          "failed": 0
+        },
+        "metamask-open@reopen / gas-fee-estimate": {
+          "count": 2,
+          "p50": 136.5,
+          "p90": 136.5,
+          "p99": 136.5,
+          "max": 137,
+          "failed": 0
+        },
+        "metamask-open@reopen / net_version": {
+          "count": 1,
+          "p50": 72.3,
+          "p90": 72.3,
+          "p99": 72.3,
+          "max": 72,
+          "failed": 0
+        },
+        "metamask-open@reopen / token-balances-multicall3": {
+          "count": 1,
+          "p50": 137.1,
+          "p90": 137.1,
+          "p99": 137.1,
+          "max": 137,
+          "failed": 0
+        },
+        "metamask-send / base-fee": {
+          "count": 1,
+          "p50": 139.4,
+          "p90": 139.4,
+          "p99": 139.4,
+          "max": 139,
+          "failed": 0
+        },
+        "metamask-send / block-tracker": {
+          "count": 1,
+          "p50": 149.2,
+          "p90": 149.2,
+          "p99": 149.2,
+          "max": 149,
+          "failed": 0
+        },
+        "metamask-send / estimate-gas": {
+          "count": 1,
+          "p50": 134.3,
+          "p90": 134.3,
+          "p99": 134.3,
+          "max": 134,
+          "failed": 0
+        },
+        "metamask-send / eth_chainId": {
+          "count": 1,
+          "p50": 61.9,
+          "p90": 61.9,
+          "p99": 61.9,
+          "max": 62,
+          "failed": 0
+        },
+        "metamask-send / fee-history": {
+          "count": 1,
+          "p50": 137.7,
+          "p90": 137.7,
+          "p99": 137.7,
+          "max": 138,
+          "failed": 0
+        },
+        "metamask-send / nonce (latest block number)": {
+          "count": 1,
+          "p50": 67.6,
+          "p90": 67.6,
+          "p99": 67.6,
+          "max": 68,
+          "failed": 0
+        },
+        "metamask-send / pending-nonce (viem/ethers default)": {
+          "count": 1,
+          "p50": 62.1,
+          "p90": 62.1,
+          "p99": 62.1,
+          "max": 62,
+          "failed": 0
+        },
+        "metamask-send / priority-fee": {
+          "count": 1,
+          "p50": 139.9,
+          "p90": 139.9,
+          "p99": 139.9,
+          "max": 140,
+          "failed": 0
+        },
+        "metamask-send / recipient-code-check": {
+          "count": 1,
+          "p50": 60.3,
+          "p90": 60.3,
+          "p99": 60.3,
+          "max": 60,
+          "failed": 0
+        },
+        "metamask-send / sender-balance": {
+          "count": 1,
+          "p50": 130.6,
+          "p90": 130.6,
+          "p99": 130.6,
+          "max": 131,
+          "failed": 0
+        },
+        "portfolio-fat / balanceOf-individual": {
+          "count": 32,
+          "p50": 65.4,
+          "p90": 78.8,
+          "p99": 146.9,
+          "max": 147,
+          "failed": 0
+        },
+        "portfolio-fat / balanceOf-multicall3": {
+          "count": 1,
+          "p50": 78.4,
+          "p90": 78.4,
+          "p99": 78.4,
+          "max": 78,
+          "failed": 0
+        },
+        "portfolio-fat / eth_blockNumber": {
+          "count": 1,
+          "p50": 64.4,
+          "p90": 64.4,
+          "p99": 64.4,
+          "max": 64,
+          "failed": 0
+        },
+        "portfolio-fat / eth_getProof-token": {
+          "count": 1,
+          "p50": 104.9,
+          "p90": 104.9,
+          "p99": 104.9,
+          "max": 105,
+          "failed": 0
+        },
+        "portfolio-fat / eth_getProof-wallet": {
+          "count": 1,
+          "p50": 90.9,
+          "p90": 90.9,
+          "p99": 90.9,
+          "max": 91,
+          "failed": 0
+        },
+        "portfolio-fat / fat-eoa-balance": {
+          "count": 4,
+          "p50": 143,
+          "p90": 148,
+          "p99": 148,
+          "max": 148,
+          "failed": 0
+        },
+        "portfolio-fat / fat-eoa-code": {
+          "count": 4,
+          "p50": 145.7,
+          "p90": 163.6,
+          "p99": 163.6,
+          "max": 164,
+          "failed": 0
+        },
+        "portfolio-fat / fat-eoa-nonce": {
+          "count": 4,
+          "p50": 141.2,
+          "p90": 149.8,
+          "p99": 149.8,
+          "max": 150,
+          "failed": 0
+        },
+        "portfolio-fat / incoming-transfers-512": {
+          "count": 0,
+          "p50": null,
+          "p90": null,
+          "p99": null,
+          "max": null,
+          "failed": 1
+        },
+        "portfolio-fat / token-transfers-128": {
+          "count": 1,
+          "p50": 89.8,
+          "p90": 89.8,
+          "p99": 89.8,
+          "max": 90,
+          "failed": 0
+        },
+        "realtime-heads / logs-target": {
+          "count": 1,
+          "p50": 126.4,
+          "p90": 126.4,
+          "p99": 126.4,
+          "max": 126,
+          "failed": 0
+        },
+        "realtime-heads / newHeads-target": {
+          "count": 1,
+          "p50": 99.9,
+          "p90": 99.9,
+          "p99": 99.9,
+          "max": 100,
+          "failed": 0
+        }
+      },
+      "errors": [
+        {
+          "method": "eth_getLogs",
+          "code": "4444",
+          "message": "pruned history unavailable",
+          "count": 1
+        },
+        {
+          "method": "eth_getLogs",
+          "code": "-32701",
+          "message": "Please specify an address in your request or, to remove restrictions, order a dedicated full node here: https://www.allnodes.com/eth/host",
+          "count": 1
+        }
+      ],
+      "resources": {
+        "cpuAvgPercent": null,
+        "cpuMaxPercent": null,
+        "memMaxMiB": null,
+        "netRxMiB": null,
+        "netTxMiB": null,
+        "peersLast": null,
+        "headLagMedianBlocks": 0,
+        "headLagMaxBlocks": 1
+      }
+    }
+  }
+}
