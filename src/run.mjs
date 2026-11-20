@@ -96,6 +96,12 @@ try {
   for (const arm of arms) meta.targets.push(await describeTarget(arm));
 
   await Promise.all(arms.map(async arm => {
+    // A remote endpoint has no lifecycle of its own: measure from the first probe.
+    if (arm.target.kind === 'remote') {
+      arm.handle.startedMs = now();
+      arm.monitor.milestones = {};
+      arm.monitor.milestone('started');
+    }
     const ok = await waitUntilServing(arm.client, arm.monitor, cfg.wallet.sender, { timeoutMs: Number(args['ready-timeout-ms']) });
     log(`${arm.target.id}: ${ok ? 'serving' : 'NOT serving'} after ${arm.monitor.milestones.first_verified_balance?.sinceStartMs ?? '-'} ms`);
     if (!ok) arm.failed = 'did not serve a verified balance before the ready timeout';

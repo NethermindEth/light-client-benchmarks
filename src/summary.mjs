@@ -39,7 +39,7 @@ export function summarize(meta, events, arms) {
     const last = samples.at(-1) ?? {};
     const cpu = samples.map(s => s.cpuPercent).filter(Number.isFinite);
     const mem = samples.map(s => s.memBytes).filter(Number.isFinite);
-    const lag = samples.filter(s => Number.isFinite(s.latestBlock) && Number.isFinite(s.referenceBlock)).map(s => s.referenceBlock - s.latestBlock);
+    const lag = samples.filter(s => s.latestBlock > 0 && s.referenceBlock > 0).map(s => s.referenceBlock - s.latestBlock);
     out.arms[id] = {
       label: target?.label ?? id,
       milestones: Object.fromEntries(Object.entries(target?.milestones ?? {}).map(([k, v]) => [k, v.sinceStartMs])),

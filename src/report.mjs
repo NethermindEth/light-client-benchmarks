@@ -22,16 +22,6 @@ export function writeReport(dir, meta, summary, events) {
   writeFileSync(`${dir}/report.html`, TEMPLATE.replace('__DATA__', data));
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const dir = process.argv[2];
-  if (!dir) throw new Error('usage: node src/report.mjs results/<run-id>');
-  const meta = JSON.parse(readFileSync(`${dir}/run.json`, 'utf8'));
-  const summary = JSON.parse(readFileSync(`${dir}/summary.json`, 'utf8'));
-  const events = readFileSync(`${dir}/timeline.jsonl`, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
-  writeReport(dir, meta, summary, events);
-  console.log(`${dir}/report.html`);
-}
-
 const TEMPLATE = String.raw`<!doctype html>
 <html lang="en">
 <head>
@@ -105,6 +95,8 @@ const armColor = id => 'var(--s' + (arms.indexOf(id) % 4 + 1) + ')';
 const label = id => meta.targets.find(t => t.id === id)?.label ?? id;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmtMs = ms => ms == null ? '–' : ms >= 10000 ? (ms / 1000).toFixed(1) + ' s' : ms >= 1000 ? (ms / 1000).toFixed(2) + ' s' : Math.round(ms) + ' ms';
+const fmtMetric = (k, v) => v == null ? '–' : /Ms$/.test(k) && typeof v === 'number' ? fmtMs(v) : k === 'availability' ? (v * 100).toFixed(1) + '%' : String(v);
+const metricList = m => Object.entries(m ?? {}).map(([k, v]) => '<span style="white-space:nowrap">' + esc(k.replace(/Ms$/, '')) + ' <b>' + esc(fmtMetric(k, v)) + '</b></span>').join(' · ');
 const fmtS = ms => ms == null ? '–' : (ms / 1000).toFixed(1) + ' s';
 const tips = [];
 const tip = text => { tips.push(text); return 'data-tip="' + (tips.length - 1) + '"'; };
@@ -191,7 +183,8 @@ function axisTicks(max, n = 6) {
   const step = [1, 2, 5, 10].map(m => m * mag).find(s => s >= raw) ?? mag * 10;
   const t = []; for (let v = 0; v <= max + 1e-9; v += step) t.push(v); return t;
 }
-const W = () => Math.max(560, Math.min(1200, app.clientWidth - 34));
+// main padding (2×16) + card padding and border (2×17)
+const W = () => Math.max(520, app.clientWidth - 70);
 
 // ---- lifecycle
 (function lifecycle() {
@@ -202,7 +195,7 @@ const W = () => Math.max(560, Math.min(1200, app.clientWidth - 34));
   const startOf = a => events.find(e => e.type === 'milestone' && e.arm === a && e.name === 'started').startMs;
   const ms = a => A[a].milestones;
   const maxMs = Math.max(...lc.map(a => Math.max(ms(a).first_verified_balance ?? 0, ms(a).hosted_all_current ?? 0, ms(a).stage_running ?? 0))) * 1.05 || 1;
-  const w = W(), left = 190, right = 20, rowH = 46, h = lc.length * rowH + 40;
+  const w = W(), left = 190, right = 80, rowH = 64, h = lc.length * rowH + 40;
   const x = v => left + (v / maxMs) * (w - left - right);
   let svg = '<svg width="' + w + '" height="' + h + '" role="img" aria-label="Startup stages per target">';
   svg += '<g class="axis grid">' + axisTicks(maxMs / 1000).map(s => '<line x1="' + x(s * 1000) + '" x2="' + x(s * 1000) + '" y1="10" y2="' + (h - 24) + '"/><text x="' + x(s * 1000) + '" y="' + (h - 8) + '" text-anchor="middle">' + s + ' s</text>').join('') + '</g>';
@@ -221,7 +214,7 @@ const W = () => Math.max(560, Math.min(1200, app.clientWidth - 34));
       const v = ms(a)[k]; if (v == null) return;
       svg += '<g ' + tip(label(a) + '\n' + name + ' at ' + fmtS(v)) + '><line x1="' + x(v) + '" x2="' + x(v) + '" y1="' + (y - 2) + '" y2="' + (y + 30) + '" stroke="var(--ink)" stroke-width="2"/>' +
         '<rect x="' + (x(v) - 6) + '" y="' + (y - 4) + '" width="12" height="38" fill="transparent"/>' +
-        (k === 'first_verified_balance' || k === 'hosted_all_current' ? '<text x="' + (x(v) + 4) + '" y="' + (y + 38) + '">' + name + ' ' + fmtS(v) + '</text>' : '') + '</g>';
+        (k === 'first_verified_balance' || k === 'hosted_all_current' ? '<text x="' + (x(v) + 4) + '" y="' + (y + (k === 'hosted_all_current' ? 52 : 40)) + '">' + name + ' ' + fmtS(v) + '</text>' : '') + '</g>';
     });
   });
   svg += '</svg>';
@@ -280,14 +273,15 @@ function lineChart(title, intro, value, unit) {
   for (const s of series) {
     svg += '<polyline fill="none" stroke="' + armColor(s.a) + '" stroke-width="2" stroke-linejoin="round" points="' + s.pts.map(p => x(p[0]) + ',' + y(p[1])).join(' ') + '"/>';
     for (const p of s.pts) svg += '<circle cx="' + x(p[0]) + '" cy="' + y(p[1]) + '" r="6" fill="transparent" ' + tip(label(s.a) + '\n+' + fmtS(p[0] - runStart) + ': ' + p[1] + ' ' + unit) + '/>';
-    const last = s.pts.at(-1);
-    svg += '<text x="' + (x(last[0]) + 6) + '" y="' + (y(last[1]) + 4) + '">' + esc(label(s.a)).slice(0, 18) + '</text>';
   }
+  const ends = series.map(s => ({ a: s.a, x: x(s.pts.at(-1)[0]) + 6, y: y(s.pts.at(-1)[1]) + 4 })).sort((p, q) => p.y - q.y);
+  ends.forEach((e, i) => { if (i && e.y - ends[i - 1].y < 13) e.y = ends[i - 1].y + 13; });
+  for (const e of ends) svg += '<text x="' + e.x + '" y="' + e.y + '">' + esc(label(e.a)).slice(0, 18) + '</text>';
   svg += '</svg>';
   section(title, card('<div class="legend">' + series.map(s => '<span>' + swatch(s.a) + esc(label(s.a)) + '</span>').join('') + '</div>' + svg), intro);
 }
 lineChart('SNAP peers over time', 'Execution peers able to serve state, from the light client\'s Prometheus metrics, sampled every 5 s.', e => e.peers?.snap, 'SNAP peers');
-lineChart('Head lag behind the reference', 'Reference <code>eth_blockNumber</code> minus the target\'s authenticated latest block, sampled every 5 s. A light client following optimistic updates normally trails by 0 to 2 blocks.', e => (Number.isFinite(e.latestBlock) && Number.isFinite(e.referenceBlock)) ? Math.max(0, e.referenceBlock - e.latestBlock) : NaN, 'blocks');
+lineChart('Head lag behind the reference', 'Reference <code>eth_blockNumber</code> minus the target\'s authenticated latest block, sampled every 5 s. A light client following optimistic updates normally trails by 0 to 2 blocks.', e => (e.latestBlock > 0 && e.referenceBlock > 0) ? Math.max(0, e.referenceBlock - e.latestBlock) : NaN, 'blocks');
 lineChart('Container memory', 'Resident memory of each target container from <code>docker stats</code>.', e => e.memBytes ? Math.round(e.memBytes / 2 ** 20) : NaN, 'MiB');
 
 // ---- scenario waterfalls
@@ -300,7 +294,7 @@ lineChart('Container memory', 'Resident memory of each target container from <co
     html += '<h3>' + esc(def.title ?? id) + (lane.includes('@') ? ' — ' + esc(lane.split('@')[1]) : '') + '</h3><p>' + esc(def.description ?? '') + '</p>';
     const metricsTable = '<table><thead><tr><th>Target</th><th class="num">Wall time</th><th>Metrics</th><th>Notes</th></tr></thead><tbody>' + runs.map(r => {
       const s = A[r.arm]?.scenarios?.[lane] ?? {};
-      return '<tr><td>' + swatch(r.arm) + esc(label(r.arm)) + '</td><td class="num">' + fmtMs(s.durationMs) + '</td><td class="sub"><code>' + esc(JSON.stringify(s.metrics ?? {})) + '</code></td><td class="sub">' +
+      return '<tr><td style="min-width:170px">' + swatch(r.arm) + esc(label(r.arm)) + '</td><td class="num">' + fmtMs(s.durationMs) + '</td><td class="sub">' + metricList(s.metrics) + '</td><td class="sub" style="min-width:200px">' +
         (s.error ? '<span class="err">' + esc(s.error) + '</span><br>' : '') + (s.notes ?? []).map(esc).join('<br>') + '</td></tr>';
     }).join('') + '</tbody></table>';
     html += card(metricsTable + (def.passive ? latencyScatter(lane, runs) : waterfall(lane, runs)));
@@ -309,7 +303,7 @@ lineChart('Container memory', 'Resident memory of each target container from <co
 })();
 
 function waterfall(lane, runs) {
-  const w = W() - 34, left = 230, right = 70, rowH = 13;
+  const w = W(), left = 230, right = 70, rowH = 13;
   const per = runs.map(r => ({ r, reqs: events.filter(e => e.type === 'rpc' && e.arm === r.arm && e.scenario === lane).sort((a, b) => a.startMs - b.startMs) }));
   const span = Math.max(1, ...per.map(p => p.r.endMs - p.r.startMs));
   const x = v => left + (v / span) * (w - left - right);
@@ -333,7 +327,7 @@ function waterfall(lane, runs) {
 }
 
 function latencyScatter(lane, runs) {
-  const w = W() - 34, left = 56, right = 16, h = 240, top = 10, bottom = 28;
+  const w = W(), left = 56, right = 16, h = 240, top = 10, bottom = 28;
   const pts = runs.flatMap(r => events.filter(e => e.type === 'rpc' && e.arm === r.arm && e.scenario === lane && e.role === 'target').map(e => ({ a: r.arm, t: e.startMs - r.startMs, d: e.durationMs, e })));
   if (!pts.length) return '';
   const span = Math.max(...runs.map(r => r.endMs - r.startMs));
@@ -396,3 +390,13 @@ document.addEventListener('mousemove', ev => {
 </body>
 </html>
 `;
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const dir = process.argv[2];
+  if (!dir) throw new Error('usage: node src/report.mjs results/<run-id>');
+  const meta = JSON.parse(readFileSync(`${dir}/run.json`, 'utf8'));
+  const summary = JSON.parse(readFileSync(`${dir}/summary.json`, 'utf8'));
+  const events = readFileSync(`${dir}/timeline.jsonl`, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l));
+  writeReport(dir, meta, summary, events);
+  console.log(`${dir}/report.html`);
+}

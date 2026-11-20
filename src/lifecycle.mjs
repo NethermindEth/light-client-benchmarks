@@ -92,16 +92,16 @@ export class TargetMonitor {
     this.stopped = false;
   }
 
-  milestone(name, detail) {
+  milestone(name, detail, atMs = now()) {
     if (this.milestones[name]) return;
-    const atMs = now();
     const sinceStartMs = Math.round(atMs - this.handle.startedMs);
     this.milestones[name] = { atMs, sinceStartMs, detail };
     this.timeline.write({ type: 'milestone', arm: this.arm, name, startMs: atMs, endMs: atMs, sinceStartMs, detail });
   }
 
   start() {
-    this.milestone('started');
+    this.milestone('started', undefined, this.handle.startedMs);
+    if (this.handle.container) this.milestone('container_created');
     this.loops = [this.#statusLoop(), this.#sampleLoop()];
   }
 
