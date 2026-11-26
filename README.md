@@ -36,6 +36,8 @@ The first comparison is the Nethermind light client with and without hosted pers
 | `replay@<label>` | **Recorded** (real MetaMask 13.57.0 and Rabby 0.94.17 sessions in [`recordings/`](recordings/)) | The exact requests, batches and timing of a captured wallet session, with pinned block numbers remapped to the live head; `eth_sendRawTransaction` is skipped | Per-request latency and failures that differ from the recording |
 | `realtime-heads` (passive) | Synthetic | Activity feeds and bots: `eth_subscribe` to `newHeads` and to Transfer `logs` of the most active token | Delay from block timestamp to notification, heads and logs missed compared with the reference |
 
+[Benchmark request tables](docs/benchmarks/README.md) describe the workload, request order, counts, and metrics for each scenario and the startup probe.
+
 Real wallet captures and how they differ from the assumed scenarios: [docs/real-wallet-profiles.md](docs/real-wallet-profiles.md). To record more wallets, see [tools/wallet-capture](tools/wallet-capture/README.md).
 
 ## Results
