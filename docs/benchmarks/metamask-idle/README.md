@@ -4,6 +4,27 @@
 for five minutes. A poll that takes longer finishes before the next begins. Set the duration
 with `--idle-ms`.
 
+## Illustrative request flow
+
+The chart shows one tick where the target head changes. A tick at the same head ends after the block number probes.
+
+```mermaid
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat Step %d
+    tickInterval 1day
+    todayMarker off
+    section Poll
+    eth_blockNumber target          :head, 2000-01-01, 1d
+    eth_blockNumber reference       :refhead, 2000-01-01, 1d
+    section Refresh
+    eth_getBlockByNumber            :block, after head refhead, 1d
+    eth_getBalance ×2                :balances, after head refhead, 1d
+    eth_call Multicall3 sweep       :tokens, after head refhead, 1d
+```
+
+## Request details
+
 | Phase | Requests | Count and scheduling |
 | --- | --- | --- |
 | Poll the head | `eth_blockNumber()` on the target and on the reference when available | 1 per endpoint per tick, in parallel. The reference request has a 5 s timeout. |

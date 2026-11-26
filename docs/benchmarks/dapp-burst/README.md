@@ -4,6 +4,26 @@
 allowances and supplies concurrently. The allowance spender comes from the configured Railgun
 relay adapter.
 
+## Illustrative request flow
+
+```mermaid
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat Step %d
+    tickInterval 1day
+    todayMarker off
+    section Metadata
+    eth_call symbol and decimals ×16 in one batch :metadata, 2000-01-01, 1d
+    section Burst
+    eth_call balanceOf ×24     :balances, after metadata, 1d
+    eth_call allowance ×16     :allowances, after metadata, 1d
+    eth_call totalSupply ×8    :supplies, after metadata, 1d
+    eth_chainId                :chain, after metadata, 1d
+    eth_getBlockByNumber       :block, after metadata, 1d
+```
+
+## Request details
+
 | Phase | Requests | Count and scheduling |
 | --- | --- | --- |
 | Token metadata | `eth_call` for `symbol()` and `decimals()` on each token at `"latest"` | 16 items in one JSON-RPC batch |

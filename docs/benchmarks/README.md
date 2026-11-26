@@ -1,7 +1,8 @@
 # Benchmark request tables
 
-Each guide describes the requests the harness makes and what the reported timings measure. The
-counts use the committed Sepolia configuration. Account and token selections come from
+Each guide begins with an illustrative request timeline. Bars that start together show parallel
+work. The tables give exact requests and counts for the committed Sepolia configuration.
+Account and token selections come from
 [the network config](../../config/sepolia.json) and [the fat-account list](../../config/sepolia-fat-accounts.json).
 
 | Benchmark | Activity | When it runs |
@@ -27,6 +28,7 @@ Select lanes with `--active` and `--passive`. A suffix such as `@reopen` gives a
 its own report lane. The runner rotates targets between active lanes and runs passive lanes
 concurrently. Use [the run instructions](../../README.md#running) for prerequisites.
 
-The scenario waterfall in `report.html` and the `rpc` events in `timeline.jsonl` show the actual
-parameters, timings and responses for each run. See [the root README](../../README.md#results)
+The chart axis numbers are illustrative steps. The scenario waterfall in `report.html` and the
+`rpc` events in `timeline.jsonl` show the actual parameters, timings and responses for each run.
+See [the root README](../../README.md#results)
 for the output files.

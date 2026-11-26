@@ -4,6 +4,30 @@
 and recipient plus the first fat EOA. The token sweep combines three wallet tokens and five
 tokens from the fat-account list.
 
+## Illustrative request flow
+
+```mermaid
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat Step %d
+    tickInterval 1day
+    todayMarker off
+    section Network
+    eth_chainId                   :chain, 2000-01-01, 1d
+    net_version                   :network, 2000-01-01, 1d
+    section Head
+    eth_blockNumber               :head, after chain network, 1d
+    eth_getBlockByNumber          :block, after chain network, 1d
+    section Portfolio
+    eth_getBalance ×3             :balance, after head block, 1d
+    eth_getCode ×3                :code, after head block, 1d
+    eth_call Multicall3 sweep     :tokens, after head block, 1d
+    eth_feeHistory                :history, after head block, 1d
+    eth_gasPrice                  :price, after head block, 1d
+```
+
+## Request details
+
 | Phase | Requests | Count and scheduling |
 | --- | --- | --- |
 | Network detection | `eth_chainId()` and `net_version()` | 2 in parallel |

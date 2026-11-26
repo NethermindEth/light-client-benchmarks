@@ -4,6 +4,38 @@
 `wallet.sender` to `wallet.recipient`. Broadcasting is enabled separately by `--broadcast`,
 requires `LCB_SENDER_KEY` for the configured testnet sender and must be allowed by the target.
 
+## Illustrative request flow
+
+A default run ends after the pending nonce probe. The second part shows a run with broadcasting enabled and an observed receipt.
+
+```mermaid
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat Step %d
+    tickInterval 1day
+    todayMarker off
+    section Select
+    eth_chainId                           :chain, 2000-01-01, 1d
+    eth_getBalance                        :balance, 2000-01-01, 1d
+    eth_blockNumber                       :head, 2000-01-01, 1d
+    section Prepare
+    eth_getTransactionCount at block      :nonce, after chain balance head, 1d
+    eth_getCode recipient                 :code, after chain balance head, 1d
+    eth_estimateGas                       :gas, after chain balance head, 1d
+    eth_getBlockByNumber                  :block, after chain balance head, 1d
+    eth_maxPriorityFeePerGas              :tip, after chain balance head, 1d
+    eth_feeHistory                        :fees, after chain balance head, 1d
+    eth_getTransactionCount pending       :pending, after nonce code gas block tip fees, 1d
+    section Broadcast
+    eth_sendRawTransaction                :send, after pending, 1d
+    section Confirm
+    eth_getTransactionReceipt target     :target, after send, 1d
+    eth_getTransactionReceipt reference  :reference, after send, 1d
+    eth_getTransactionCount after receipt :included, after target reference, 1d
+```
+
+## Request details
+
 | Phase | Requests | Count and scheduling |
 | --- | --- | --- |
 | Select chain and head | `eth_chainId()`, `eth_getBalance(sender, "latest")` and `eth_blockNumber()` | 3 in parallel |

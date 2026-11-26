@@ -4,6 +4,26 @@
 `--replay label=recordings/...` and include `replay@label` in `--active`. Each capture
 contains a `rpc.jsonl` file.
 
+## Illustrative request flow
+
+This example shows a recorded batch overlapping with a standalone call. Each capture supplies its own requests and timing.
+
+```mermaid
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat Step %d
+    tickInterval 1day
+    todayMarker off
+    section Anchor
+    eth_blockNumber                :anchor, 2000-01-01, 1d
+    section Capture
+    Recorded JSON-RPC batch        :batch, after anchor, 2d
+    Overlapping standalone request :overlap, after anchor, 1d
+    Next recorded request group    :next, after batch overlap, 1d
+```
+
+## Request details
+
 | Phase | Requests | Count and scheduling |
 | --- | --- | --- |
 | Anchor block numbers | `eth_blockNumber()` on the target | 1 request even for a capture with no wallet RPCs |

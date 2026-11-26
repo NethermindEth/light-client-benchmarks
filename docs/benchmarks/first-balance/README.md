@@ -4,6 +4,27 @@ The runner starts each Docker target in a fresh container and probes `wallet.sen
 balance. For an already running remote endpoint, it records probe time. Targets start
 concurrently. The workload begins on serving targets after all startup checks finish.
 
+## Illustrative request flow
+
+This example shows a balance probe that succeeds on the second attempt. The monitoring rows cover the same startup window.
+
+```mermaid
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat Step %d
+    tickInterval 1day
+    todayMarker off
+    section Readiness
+    eth_getBalance first attempt      :probe, 2000-01-01, 1d
+    Retry wait                        :wait, after probe, 1d
+    eth_getBalance successful attempt :balance, after wait, 1d
+    section Monitoring
+    GET /status polling               :status, 2000-01-01, 3d
+    Metrics or head sampling          :sample, 2000-01-01, 3d
+```
+
+## Request details
+
 | Request | Frequency | What the harness records |
 | --- | --- | --- |
 | `eth_getBalance(sender, "latest")` | One in flight at a time. Failed attempts are retried about 1 s later while the ready budget remains. | The `first-balance-probe` timeline records each attempt. The first successful balance response marks readiness. A zero balance counts as a success. |

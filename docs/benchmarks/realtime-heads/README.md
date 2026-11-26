@@ -4,6 +4,30 @@
 first token in the fat-account list. Set the listening interval with `--realtime-ms`.
 The default interval is three minutes after the subscription setup completes.
 
+## Illustrative request flow
+
+The target and reference each open their head subscription before opening the log subscription. Head notifications can arrive during log setup.
+
+```mermaid
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat Step %d
+    tickInterval 1day
+    todayMarker off
+    section Target
+    eth_subscribe newHeads          :targetheads, 2000-01-01, 1d
+    eth_subscribe logs              :targetlogs, after targetheads, 1d
+    newHeads notifications          :targetheadstream, after targetheads, 3d
+    Transfer log notifications      :targetlogstream, after targetlogs, 2d
+    section Reference
+    eth_subscribe newHeads          :refheads, 2000-01-01, 1d
+    eth_subscribe logs              :reflogs, after refheads, 1d
+    newHeads notifications          :refheadstream, after refheads, 3d
+    Transfer log notifications      :reflogstream, after reflogs, 2d
+```
+
+## Request details
+
 | Phase | Requests and events | Count and scheduling |
 | --- | --- | --- |
 | Open head stream | `eth_subscribe("newHeads")` | 1 on the target and 1 on the reference when available |

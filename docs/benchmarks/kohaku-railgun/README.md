@@ -3,6 +3,32 @@
 `kohaku-railgun` reconstructs the read sequence recorded from kohaku-cli. It scans the Railgun
 proxy, fetches wallet-related state and prepares a shield with a simulation and gas estimate.
 
+## Illustrative request flow
+
+```mermaid
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat Step %d
+    tickInterval 1day
+    todayMarker off
+    section Head
+    eth_chainId                         :chain, 2000-01-01, 1d
+    eth_blockNumber                     :head, after chain, 1d
+    section History
+    eth_getLogs Railgun ×8 sequential   :railgun, after head, 1d
+    eth_getLogs Privacy Pools           :pools, after railgun, 1d
+    section Balances
+    eth_call contract reads ×8 sequential :calls, after pools, 1d
+    eth_getBalance                      :balance, after calls, 1d
+    section Shield
+    eth_call shield preview             :preview, after balance, 1d
+    eth_getBlockByNumber                :block, after preview, 1d
+    eth_maxPriorityFeePerGas            :tip, after preview, 1d
+    eth_estimateGas                     :gas, after block tip, 1d
+```
+
+## Request details
+
 | Phase | Requests | Count and scheduling |
 | --- | --- | --- |
 | Select the head | `eth_chainId()` then `eth_blockNumber()` | 2 sequential requests. The scenario ends early if it cannot select `H`. |

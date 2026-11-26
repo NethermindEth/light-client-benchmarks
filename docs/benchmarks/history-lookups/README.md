@@ -4,6 +4,30 @@
 It uses the preceding scenario’s submitted hash when available. Otherwise it selects the first
 transaction from an older block.
 
+## Illustrative request flow
+
+This path includes hash lookups. When no hash is available, the block receipts, count and balances follow the older block request directly.
+
+```mermaid
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat Step %d
+    tickInterval 1day
+    todayMarker off
+    section Select
+    eth_blockNumber                       :head, 2000-01-01, 1d
+    eth_getBlockByNumber with transactions :block, after head, 1d
+    section Hash
+    eth_getTransactionByHash              :tx, after block, 1d
+    eth_getTransactionReceipt             :receipt, after block, 1d
+    section History
+    eth_getBlockReceipts                  :blockreceipts, after tx receipt, 1d
+    eth_getBlockTransactionCountByNumber  :count, after tx receipt, 1d
+    eth_getBalance ×3                     :balances, after tx receipt, 1d
+```
+
+## Request details
+
 | Phase | Requests | Count and scheduling |
 | --- | --- | --- |
 | Select the head | `eth_blockNumber()` | 1. The scenario ends early if it cannot select `H`. |

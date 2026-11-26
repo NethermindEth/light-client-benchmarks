@@ -4,6 +4,37 @@
 the fat-account list. It exercises individual state reads, a combined token sweep, history,
 proof retrieval and a reference comparison.
 
+## Illustrative request flow
+
+The history and pinned checks shown here use a reported head and an available reference.
+
+```mermaid
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat Step %d
+    tickInterval 1day
+    todayMarker off
+    section Accounts
+    eth_getBalance ×4                  :balance, 2000-01-01, 1d
+    eth_getTransactionCount ×4         :nonce, 2000-01-01, 1d
+    eth_getCode ×4                     :code, 2000-01-01, 1d
+    section Tokens
+    eth_call ×32, up to 4 in flight    :direct, after balance nonce code, 1d
+    eth_call Multicall3 sweep          :sweep, after direct, 1d
+    section History
+    eth_blockNumber                    :head, after sweep, 1d
+    eth_getLogs incoming transfers     :incoming, after head, 1d
+    eth_getLogs token transfers        :transfer, after incoming, 1d
+    section Proofs
+    eth_getProof token                 :tokenproof, after transfer, 1d
+    eth_getProof wallet                :walletproof, after tokenproof, 1d
+    section Check
+    Target pinned reads ×9             :target, after walletproof, 1d
+    Reference pinned reads ×9          :reference, after walletproof, 1d
+```
+
+## Request details
+
 | Phase | Requests | Count and scheduling |
 | --- | --- | --- |
 | Accounts | `eth_getBalance`, `eth_getTransactionCount` and `eth_getCode` for each EOA at `"latest"` | 12 in parallel |
