@@ -1,0 +1,12 @@
+{
+  "id": "myotis",
+  "label": "Myotis (P2P)",
+  "description": "The standalone Rust myotis-rpcd verifies Sepolia consensus and execution data fetched from Ethereum peers. It fetches its initial trusted checkpoint from Lodestar over HTTPS.",
+  "kind": "docker",
+  "image": "lcb/myotis:28e6eee8",
+  "source": { "repo": "VesperBats/myotis", "commit": "28e6eee8152f62500fba71d01d8544745240c58f", "dockerfile": "targets/myotis.Dockerfile" },
+  "args": ["--network", "${network}", "--listen", "0.0.0.0:8547", "--data-dir", "/data", "--discv4-port", "30303", "--discv5-port", "9050", "--libp2p-port", "9050", "--libp2p-quic-port", "9051"],
+  "env": { "CHECKPOINT_RPC": "https://lodestar-sepolia.chainsafe.io" },
+  "ports": { "rpc": 8547, "tcp": [9050], "udp": [30303, 9050, 9051] },
+  "send": false
+}

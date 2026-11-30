@@ -10,7 +10,10 @@ const KEEP = new Set(['rpc', 'milestone', 'stage', 'scenario', 'scenario-start',
 function compact(events) {
   return events.filter(e => KEEP.has(e.type)).map(e => {
     const { params, result, bytes, transport, note, items, ...rest } = e;
-    if (e.type === 'rpc') return { ...rest, params: params?.slice(0, 160), result: result?.slice(0, 80), transport };
+    if (e.type === 'rpc') {
+      const resultText = typeof result === 'string' || result == null ? result : JSON.stringify(result);
+      return { ...rest, params: params?.slice(0, 160), result: resultText?.slice(0, 80), transport };
+    }
     if (e.type === 'scenario') return { type: e.type, arm: e.arm, scenario: e.scenario, startMs: e.startMs, endMs: e.endMs };
     return rest;
   });
@@ -33,7 +36,7 @@ const TEMPLATE = String.raw`<!doctype html>
   color-scheme: light;
   --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
   --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
-  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #7c48b8;
   --critical: #d03b3b; --good: #006300;
   --st1: #86b6ef; --st2: #3987e5; --st3: #256abf; --st4: #104281;
 }
@@ -42,7 +45,7 @@ const TEMPLATE = String.raw`<!doctype html>
     color-scheme: dark;
     --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
     --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
-    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #a97ce3;
     --critical: #d03b3b; --good: #0ca30c;
     --st1: #184f95; --st2: #256abf; --st3: #3987e5; --st4: #86b6ef;
   }
@@ -51,7 +54,7 @@ const TEMPLATE = String.raw`<!doctype html>
   color-scheme: dark;
   --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
   --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
-  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #a97ce3;
   --critical: #d03b3b; --good: #0ca30c;
   --st1: #184f95; --st2: #256abf; --st3: #3987e5; --st4: #86b6ef;
 }
@@ -91,13 +94,14 @@ const D = __DATA__;
 const { meta, summary, scenarios, events } = D;
 const app = document.getElementById('app');
 const arms = meta.targets.map(t => t.id);
-const armColor = id => 'var(--s' + (arms.indexOf(id) % 4 + 1) + ')';
+const armColor = id => 'var(--s' + (arms.indexOf(id) % 5 + 1) + ')';
 const label = id => meta.targets.find(t => t.id === id)?.label ?? id;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmtMs = ms => ms == null ? '–' : ms >= 10000 ? (ms / 1000).toFixed(1) + ' s' : ms >= 1000 ? (ms / 1000).toFixed(2) + ' s' : Math.round(ms) + ' ms';
 const fmtMetric = (k, v) => v == null ? '–' : /Ms$/.test(k) && typeof v === 'number' ? fmtMs(v) : k === 'availability' ? (v * 100).toFixed(1) + '%' : String(v);
 const metricList = m => Object.entries(m ?? {}).map(([k, v]) => '<span style="white-space:nowrap">' + esc(k.replace(/Ms$/, '')) + ' <b>' + esc(fmtMetric(k, v)) + '</b></span>').join(' · ');
 const fmtS = ms => ms == null ? '–' : (ms / 1000).toFixed(1) + ' s';
+const fmtMiB = bytes => bytes == null ? '–' : (bytes / 2 ** 20).toFixed(2) + ' MiB';
 const tips = [];
 const tip = text => { tips.push(text); return 'data-tip="' + (tips.length - 1) + '"'; };
 const swatch = id => '<span class="swatch" style="background:' + armColor(id) + '"></span>';
@@ -111,21 +115,27 @@ app.insertAdjacentHTML('beforeend',
   '<h1>Light client benchmarks</h1>' +
   '<div class="sub">Run <code>' + esc(meta.runId) + '</code> · ' + esc(meta.network) + ' · ' + esc(meta.startedUtc) + ' → ' + esc(meta.endedUtc) +
   ' · harness ' + esc(meta.harnessCommit ?? '?') + ' · host ' + esc(meta.host.platform) + ', ' + meta.host.cpus + ' CPUs, ' + meta.host.memoryGiB + ' GiB</div>' +
-  '<p>Every target starts at the same moment. The harness records each target\'s lifetime until it serves a verified balance, then runs the active scenarios on one target at a time in rotating order, then the liveness scenarios on all targets at once. Reference reads and receipt polling go to <code>' + esc(meta.reference) + '</code>.</p>' +
+  '<p>Targets launch concurrently. The harness records the first successful balance response, runs the active scenarios in rotating order, then runs the liveness scenarios. Reference reads and receipt polling go to <code>' + esc(meta.reference) + '</code>.</p>' +
   card('<table><thead><tr><th>Target</th><th>What it is</th><th>Build</th></tr></thead><tbody>' + meta.targets.map(t =>
     '<tr><td>' + swatch(t.id) + '<b>' + esc(t.label) + '</b><br><span class="sub">' + esc(t.id) + '</span></td><td>' + esc(t.description) + '</td><td class="sub">' +
-    (t.image ? esc(t.image) + (t.source ? '<br>' + esc(t.source.repo) + '@' + esc(t.source.commit) : '') + '<br>args: <code>' + esc((t.args ?? []).join(' ')) + '</code>' : esc(t.url)) +
+    (t.image ? esc(t.image) + (t.imageId ? '<br><code>' + esc(t.imageId.slice(0, 23)) + '</code>' : '') + (t.source ? '<br>' + esc(t.source.repo) + '@' + esc(t.source.commit) : '') + '<br>args: <code>' + esc((t.args ?? []).join(' ')) + '</code>' : esc(t.url)) +
     (t.failed ? '<br><span class="err">' + esc(t.failed) + '</span>' : '') + '</td></tr>').join('') + '</tbody></table>'));
 
 // ---- at a glance
 const A = summary.arms;
+const firstBalanceKey = a => A[a].milestones.first_balance != null ? 'first_balance' : 'first_verified_balance';
+const firstBalanceMs = a => A[a].milestones[firstBalanceKey(a)];
 const sc = (arm, s) => A[arm]?.scenarios?.[s];
 const rows = [
   ['Lifecycle', null],
   ['HTTP listening', a => A[a].milestones.http_listening, fmtS],
+  ['CL checkpoint accepted (observed)', a => A[a].milestones.checkpoint_accepted, fmtS],
+  ['Finalized EL head known (observed)', a => A[a].milestones.finalized_head_known, fmtS],
   ['RPC initialized', a => A[a].milestones.rpc_initialized, fmtS],
   ['Fresh authenticated head', a => A[a].milestones.latest_head_fresh, fmtS],
-  ['First verified balance served', a => A[a].milestones.first_verified_balance, fmtS],
+  ['Successful balance request sent', a => A[a].milestones.first_balance_request, fmtMs, 'none'],
+  ['First balance', firstBalanceMs, fmtMs, 'none',
+    a => fmtMs(firstBalanceMs(a)) + (meta.targets.find(t => t.id === a)?.kind === 'remote' && firstBalanceMs(a) != null ? ' (remote probe)' : '')],
   ['Hosted accounts current', a => A[a].milestones.hosted_all_current, fmtS],
   ['Wallet open (cold)', null],
   ['Balances shown', a => sc(a, 'metamask-open')?.metrics.balancesShownMs, fmtMs],
@@ -157,7 +167,12 @@ const rows = [
   ['Missed heads / logs vs reference', a => { const m = sc(a, 'realtime-heads')?.metrics; return m ? m.missedHeads + m.missedLogs : null; }, a => a ?? '–', 'bad', a => { const m = sc(a, 'realtime-heads')?.metrics; return m ? m.missedHeads + ' / ' + m.missedLogs + ' (of ' + m.comparedHeads + ' / ' + m.comparedLogs + ')' : '–'; }],
   ['Totals', null],
   ['Measured requests / failed', a => A[a].requests.failed, v => v, 'bad', a => A[a].requests.total + ' / ' + A[a].requests.failed],
-  ['Peak memory', a => A[a].resources.memMaxMiB, v => v == null ? '–' : v + ' MiB'],
+  ['RPC items / failed', a => A[a].requests.failedItems, v => v, 'bad', a => A[a].requests.items == null ? '–' : A[a].requests.items + ' / ' + A[a].requests.failedItems],
+  ['Peak sampled memory', a => A[a].resources.memMaxMiB, v => v == null ? '–' : v + ' MiB'],
+  ['Working set near 10 min', a => A[a].resources.tenMinuteSample?.memBytes, fmtMiB, 'none', a => {
+    const sample = A[a].resources.tenMinuteSample;
+    return sample ? fmtMiB(sample.memBytes) + ' at +' + fmtS(sample.sinceStartMs) : '–';
+  }],
   ['Average CPU', a => A[a].resources.cpuAvgPercent, v => v == null ? '–' : v + '%'],
   ['Network received', a => A[a].resources.netRxMiB, v => v == null ? '–' : v + ' MiB'],
 ];
@@ -176,7 +191,7 @@ for (const [name, get, fmt, mode, show] of rows) {
   }).join('') + '</tr>';
 }
 glance += '</tbody></table>';
-section('At a glance', card(glance), 'Bold marks the best value in a row; red marks failures. Times in the lifecycle rows are measured from container start. Scenario times are wall time on the client side, including concurrency.');
+section('At a glance', card(glance), 'Bold marks the best value in a row; red marks failures. Container lifecycle times start at the first launch. A remote target starts at its first probe. Scenario times are wall time on the client side, including concurrency.');
 
 // ---- SVG helpers
 function axisTicks(max, n = 6) {
@@ -196,7 +211,7 @@ const W = () => Math.max(520, app.clientWidth - 70);
   const startOf = a => events.find(e => e.type === 'milestone' && e.arm === a && e.name === 'started').startMs;
   const ms = a => A[a].milestones;
   const lastSeen = a => Math.max(...events.filter(e => e.arm === a && (e.type === 'sample' || e.type === 'stage')).map(e => e.startMs)) - startOf(a);
-  const endOf = a => ms(a).first_verified_balance ?? lastSeen(a);
+  const endOf = a => firstBalanceMs(a) ?? lastSeen(a);
   const maxMs = Math.max(...lc.map(a => Math.max(endOf(a), ms(a).hosted_all_current ?? 0, ms(a).stage_running ?? 0))) * 1.05 || 1;
   const w = W(), left = 190, right = 80, rowH = 64, h = lc.length * rowH + 40;
   const x = v => left + (v / maxMs) * (w - left - right);
@@ -213,12 +228,12 @@ const W = () => Math.max(520, app.clientWidth - 70);
         tip(label(a) + '\nstage ' + s.stage + ': ' + fmtS(from) + ' → ' + fmtS(to) + ' (' + fmtMs(to - from) + ')') + '/>';
     });
     if (A[a].failed) svg += '<text x="' + (x(endOf(a)) + 6) + '" y="' + (y + 15) + '" style="fill:var(--critical)">✕ not serving after ' + fmtS(endOf(a)) + '</text>';
-    const marks = [['http_listening', 'HTTP'], ['rpc_initialized', 'RPC'], ['latest_head_fresh', 'fresh head'], ['first_verified_balance', 'balance'], ['hosted_all_current', 'hosted']];
+    const marks = [['http_listening', 'HTTP'], ['checkpoint_accepted', 'checkpoint'], ['finalized_head_known', 'finalized EL head'], ['rpc_initialized', 'RPC'], ['latest_head_fresh', 'fresh head'], ['first_balance_request', 'balance request'], [firstBalanceKey(a), 'balance'], ['hosted_all_current', 'hosted']];
     marks.forEach(([k, name]) => {
       const v = ms(a)[k]; if (v == null) return;
       svg += '<g ' + tip(label(a) + '\n' + name + ' at ' + fmtS(v)) + '><line x1="' + x(v) + '" x2="' + x(v) + '" y1="' + (y - 2) + '" y2="' + (y + 30) + '" stroke="var(--ink)" stroke-width="2"/>' +
         '<rect x="' + (x(v) - 6) + '" y="' + (y - 4) + '" width="12" height="38" fill="transparent"/>' +
-        (k === 'first_verified_balance' || k === 'hosted_all_current' ? '<text x="' + (x(v) + 4) + '" y="' + (y + (k === 'hosted_all_current' ? 52 : 40)) + '">' + name + ' ' + fmtS(v) + '</text>' : '') + '</g>';
+        (k === firstBalanceKey(a) || k === 'hosted_all_current' ? '<text x="' + (x(v) + 4) + '" y="' + (y + (k === 'hosted_all_current' ? 52 : 40)) + '">' + name + ' ' + fmtS(v) + '</text>' : '') + '</g>';
     });
   });
   svg += '</svg>';
@@ -253,7 +268,7 @@ const W = () => Math.max(520, app.clientWidth - 70);
         if (!e.ok) svg += '<text x="' + x0 + '" y="' + (y + 1) + '" fill="var(--critical)" style="fill:var(--critical);font-size:9px">✕</text>';
       }
     });
-    for (const m of events.filter(e => e.type === 'milestone' && e.arm === a && ['first_verified_balance', 'hosted_all_current', 'rpc_initialized'].includes(e.name)))
+    for (const m of events.filter(e => e.type === 'milestone' && e.arm === a && [firstBalanceKey(a), 'hosted_all_current', 'rpc_initialized'].includes(e.name)))
       svg += '<line x1="' + x(m.startMs) + '" x2="' + x(m.startMs) + '" y1="0" y2="' + (h - 20) + '" stroke="var(--ink-2)" stroke-dasharray="3 3" ' + tip(label(a) + '\n' + m.name + ' at +' + fmtS(m.sinceStartMs)) + '/>';
     svg += '</svg>';
     html += '<h3>' + swatch(a) + esc(label(a)) + '</h3>' + svg;
@@ -264,7 +279,7 @@ const W = () => Math.max(520, app.clientWidth - 70);
 // ---- line charts over time (peers, head lag)
 function lineChart(title, intro, value, unit) {
   const w = W(), left = 50, right = 120, h = 220, top = 10, bottom = 28;
-  const series = arms.map(a => ({ a, pts: events.filter(e => e.type === 'sample' && e.arm === a).map(e => [e.startMs, value(e)]).filter(p => Number.isFinite(p[1])) })).filter(s => s.pts.length > 1);
+  const series = arms.map(a => ({ a, pts: events.filter(e => e.type === 'sample' && e.arm === a).map(e => [e.observedMs ?? e.startMs, value(e)]).filter(p => Number.isFinite(p[1])).sort((a, b) => a[0] - b[0]) })).filter(s => s.pts.length > 1);
   if (!series.length) return;
   const max = Math.max(1, ...series.flatMap(s => s.pts.map(p => p[1]))) * 1.1;
   const span = runEnd - runStart;
@@ -286,7 +301,22 @@ function lineChart(title, intro, value, unit) {
 }
 lineChart('SNAP peers over time', 'Execution peers able to serve state, from the light client\'s Prometheus metrics, sampled every 5 s.', e => e.peers?.snap, 'SNAP peers');
 lineChart('Head lag behind the reference', 'Reference <code>eth_blockNumber</code> minus the target\'s authenticated latest block, sampled every 5 s. A light client following optimistic updates normally trails by 0 to 2 blocks.', e => (e.latestBlock > 0 && e.referenceBlock > 0) ? Math.max(0, e.referenceBlock - e.latestBlock) : NaN, 'blocks');
-lineChart('Container memory', 'Resident memory of each target container from <code>docker stats</code>.', e => e.memBytes ? Math.round(e.memBytes / 2 ** 20) : NaN, 'MiB');
+lineChart('Container working set', 'Docker cgroup memory after subtracting inactive file pages.', e => Number.isFinite(e.memBytes) ? Math.round(e.memBytes / 2 ** 20) : NaN, 'MiB');
+lineChart('Anonymous memory', 'Cgroup anonymous memory, including managed and native anonymous allocations.', e => Number.isFinite(e.memAnonBytes) ? Math.round(e.memAnonBytes / 2 ** 20) : NaN, 'MiB');
+lineChart('File cache', 'File-backed pages charged to the container cgroup.', e => Number.isFinite(e.memFileBytes) ? Math.round(e.memFileBytes / 2 ** 20) : NaN, 'MiB');
+
+
+(function phaseResources() {
+  const phaseNames = { startup: 'Startup probes', active: 'Active scenarios', quiet: 'Quiet idle', passive: 'Passive scenarios' };
+  const cell = value => '<td class="num">' + esc(value) + '</td>';
+  const rows = arms.flatMap(a => Object.entries(A[a].resources.phases ?? {}).map(([phase, row]) =>
+    '<tr><td>' + swatch(a) + esc(label(a)) + '</td><td>' + esc(phaseNames[phase] ?? phase) + '</td>' +
+    cell(fmtS(row.fromMs) + ' → ' + fmtS(row.toMs)) + cell(fmtMiB(row.netRxBytes)) + cell(fmtMiB(row.netTxBytes)) +
+    cell(fmtMiB(row.observerResponseBytes)) + cell(row.cpuMeanPercent == null ? '–' : row.cpuMeanPercent.toFixed(1) + '%') +
+    cell(fmtMiB(row.memPeakBytes)) + cell(fmtMiB(row.memEndBytes)) + cell(fmtMiB(row.memAnonEndBytes)) + cell(fmtMiB(row.memFileEndBytes)) + '</tr>'));
+  if (rows.length) section('Container resources by phase', card('<table><thead><tr><th>Target</th><th>Phase</th><th>Since launch</th><th>RX</th><th>TX</th><th>Observer bodies</th><th>Mean CPU</th><th>Peak working set</th><th>End working set</th><th>End anon.</th><th>End file</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>'),
+    'Engine snapshots measure all container network interfaces in each window, including RPC and monitoring. Observer bodies are decoded HTTP payloads. Quiet idle pauses benchmark HTTP and WebSocket activity. CPU is relative to one core and memory peaks are sampled.');
+})();
 
 // ---- scenario waterfalls
 (function waterfalls() {

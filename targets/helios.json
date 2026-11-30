@@ -1,0 +1,17 @@
+{
+  "id": "helios",
+  "label": "Helios (Lodestar + Tenderly)",
+  "description": "Helios verifies Sepolia consensus updates from Lodestar Beacon REST and execution data from Tenderly execution RPC. It fetches its initial trusted checkpoint from Lodestar over HTTPS.",
+  "kind": "docker",
+  "image": "lcb/helios:0.12.0",
+  "source": { "repo": "a16z/helios", "commit": "2af9b41887e069144ee56cd710f3ddca195473f8", "dockerfile": "targets/helios.Dockerfile" },
+  "args": ["ethereum", "--network", "${network}", "--rpc-bind-ip", "0.0.0.0", "--rpc-port", "8545", "--data-dir", "/data", "--strict-checkpoint-age"],
+  "env": {
+    "CHECKPOINT_RPC": "https://lodestar-sepolia.chainsafe.io",
+    "CONSENSUS_RPC": "https://lodestar-sepolia.chainsafe.io",
+    "EXECUTION_RPC": "https://sepolia.gateway.tenderly.co"
+  },
+  "ports": { "rpc": 8545, "tcp": [], "udp": [] },
+  "wsPath": "/",
+  "send": false
+}

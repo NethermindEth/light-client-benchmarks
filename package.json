@@ -9,6 +9,7 @@
   },
   "scripts": {
     "bench": "node src/run.mjs",
+    "test": "node --test",
     "report": "node src/report.mjs",
     "find-fat-accounts": "node tools/find-fat-accounts.mjs --out config/sepolia-fat-accounts.json"
   },

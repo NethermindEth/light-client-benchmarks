@@ -1,8 +1,8 @@
 # Light client benchmarks
 
-Wallet-shaped JSON-RPC benchmarks for Ethereum light clients. The harness starts each client
-from empty state and records its whole lifetime, from container start to serving verified
-reads. It then replays the request patterns real wallets and dapps send. Every request and
+Wallet-shaped JSON-RPC benchmarks for Ethereum light clients. The harness records startup from
+container launch to the first successful balance response. It then runs the request patterns
+wallets and dapps send. Every request and
 response is written to a timeline, so you can see where time goes and compare clients on the
 same workload.
 
@@ -11,17 +11,26 @@ The first comparison is the Nethermind light client with and without hosted pers
 
 ## What a run measures
 
-1. **Lifecycle.** Every target starts at the same moment with fresh state. The harness polls
-   `/status` every 500 ms for startup stages: checkpoint, beacon, bootstrap, execution, running.
-   It also records RPC initialization, the first fresh authenticated head and hosted-account
-   readiness. Like a wallet opening, it retries `eth_getBalance` once a second until the first
-   verified balance is served.
-2. **Active scenarios.** These run on one target at a time, in an order that rotates per
-   scenario, so targets don't compete for bandwidth or peers while being measured.
-3. **Passive scenarios.** These run on all targets at once for several minutes: wallet
-   liveness polling and WebSocket subscriptions.
-4. **Sampling** every 5 s throughout: peers, authenticated heads and hosted slots from
-   `/metrics`; CPU, memory and network from `docker stats`; and the reference head, for head lag.
+1. **Lifecycle.** Container launches are concurrent. The harness starts each target from a
+   fresh container and retries `eth_getBalance` until it observes a valid quantity. It records
+   the start and end of the successful request and keeps all attempts in the timeline. First
+   balance measures service readiness. The target description and separate correctness checks
+   describe verification and provider behavior. A hosted RPC has only a probe time.
+   For Nethermind, polls of `/status` show checkpoint acceptance, the first finalized
+   execution head exposed by the RPC service, fresh latest head and hosted-account readiness.
+   These are observation times with a 500 ms polling interval during startup.
+2. **Active scenarios.** One target runs at a time in rotating order while all targets stay
+   online. Use single-target runs when comparing background bandwidth or peer behavior.
+3. **Quiet idle.** An optional interval pauses the benchmark's target and reference HTTP polls
+   and scenarios, leaving background synchronization active. Use `--quiet-ms` to set it.
+4. **Passive scenarios.** On all ready targets, wallet liveness polling and WebSocket
+   subscriptions run for several minutes.
+5. **Resources.** The harness samples container resources about every five seconds and at
+   phase boundaries. The local Linux [Docker Engine stats API](https://docs.docker.com/reference/api/engine/version/v1.57/operations/ContainerStats/) supplies exact cumulative interface
+   bytes and CPU time, plus cgroup working set, anonymous memory and file-backed pages.
+   Docker CLI fallback is approximate and provides whole-run samples. The default telemetry
+   uses `/status` for Nethermind. `--peer-metrics` adds heavier Prometheus scrapes for
+   peer counts and published process and managed-memory gauges.
 
 | Scenario | Basis | Models | Measures |
 | --- | --- | --- | --- |
@@ -49,9 +58,10 @@ Each run writes `results/<run-id>/`:
   timing and result), latency by method, an error catalogue and hosted-account refreshes.
 - `timeline.jsonl`: every request (`rpc`), subscription notification, startup stage, milestone,
   resource sample and scenario result, with wall-clock timestamps.
-- `summary.json`: per-target milestones, scenario metrics, latency per method and per step,
-  errors and resources.
-- `run.json`: run metadata, including image IDs, arguments, host, clock offset and options.
+- `summary.json` contains per-target milestones, scenario metrics, latency by method and step,
+  RPC envelope and item failures, plus resource summaries for startup, active, quiet and
+  passive windows. The memory sample at or after ten minutes includes its exact offset.
+- `run.json` records image IDs, arguments, host, clock offset, options and input hashes.
 - `<target>/container.log`, `<target>/container-inspect.json`: the client's own logs.
 
 See [results/README.md](results/README.md) for an index of published runs and their findings.
@@ -75,9 +85,17 @@ LCB_SENDER_KEY=0x... node src/run.mjs --targets nethermind-lc,nethermind-lc-host
 node src/report.mjs results/<run-id>
 ```
 
-Options: `--active` and `--passive` (comma-separated scenario lists; `id@label` repeats a
-scenario under its own lane), `--idle-ms`, `--realtime-ms`, `--ready-timeout-ms`,
-`--hosted-timeout-ms`, `--run-id`, `--out`.
+Set `--active` and `--passive` with comma-separated scenario lists. Use `id@label` to
+repeat a scenario under its own lane, and an empty list to skip a group. The other options are
+`--idle-ms`, `--realtime-ms`, `--ready-timeout-ms`, `--hosted-timeout-ms`,
+`--quiet-ms`, `--peer-metrics`, `--run-id` and `--out`. Each run ID needs a new results
+directory. The harness resolves Docker image IDs from the local cache before starting timers.
+
+This run measures cold startup followed by ten minutes of background synchronization.
+
+```sh
+node src/run.mjs --targets=nethermind-lc --active= --passive= --quiet-ms=600000 --run-id=lc-cold-1
+```
 
 `--broadcast` sends `wallet.sendValueWei` (0.0001 ETH) from `wallet.sender` to
 `wallet.recipient` in `config/sepolia.json`, once per target with `"send": true`. Before
@@ -85,6 +103,8 @@ signing, the harness checks that the key matches the sender and the chain ID mat
 refuses gas above `maxGas` and fee caps above `maxFeeWei`, because gas and fees come from the
 system under test. Use disposable testnet keys only. Keys are read from the environment and
 never written to results.
+
+[Run Myotis and Helios alongside the Nethermind targets](docs/additional-sepolia-clients.md).
 
 ### Adding a client
 
@@ -116,9 +136,20 @@ to `127.0.0.1:28545 + 10 × index`:
 - **Remote reference.** The reference is a public endpoint behind a load balancer: its numbers
   include internet round trips and provider caches, and its backends can disagree about the
   head. It is a point of comparison for "a wallet on hosted RPC", not a local full node.
-- **Variance.** P2P conditions vary from run to run (peers, SNAP availability, optimistic
-  update gossip). Compare targets within one run, where they share network conditions and
-  chain state. Repeat runs before drawing conclusions from small differences.
+- **Variance.** Match the checkpoint, workload, host, image and resource settings across
+  repeated runs. Alternate baseline and candidate runs on the same host for traffic and
+  memory comparisons. A concurrent comparison shares the network period and can cause peer
+  or bandwidth contention.
+- **Traffic.** Container counters include **all** network traffic across container interfaces.
+  The timeline and phase summary separately record observer status, Prometheus and head
+  response body sizes and scenario JSON-RPC HTTP body sizes. These are application bytes.
+  Headers, framing and transport overhead stay in the Docker counters.
+- **Memory.** Working set is cgroup total memory minus inactive file pages. The anonymous
+  and file-backed metrics are Linux cgroup counters. Anonymous memory includes managed and
+  native allocations. Sampled peaks can miss between-sample spikes.
+- **Timing.** Resource windows use host observation time, including the snapshot call delay.
+  Startup traffic is cumulative from the fresh container. Quiet idle runs for the requested
+  duration after readiness, so its end differs from ten minutes after launch.
 - **Wallet models.** The request sequences are reconstructed from recordings (Kohaku) and from
   public wallet behaviour (MetaMask's network, block, account and token controllers and its
   nonce tracker). They approximate, rather than replay, a specific wallet version.

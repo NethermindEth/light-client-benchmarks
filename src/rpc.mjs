@@ -29,6 +29,10 @@ export class RpcError extends Error {
   }
 }
 
+const validReply = (reply, id) => reply?.jsonrpc === '2.0' && reply.id === id &&
+  (reply.error && Number.isInteger(reply.error.code) && typeof reply.error.message === 'string' && !Object.hasOwn(reply, 'result') ||
+    !Object.hasOwn(reply, 'error') && Object.hasOwn(reply, 'result'));
+
 const truncate = (value, max) => {
   if (value === undefined) return undefined;
   const s = typeof value === 'string' ? value : JSON.stringify(value);
@@ -60,17 +64,25 @@ export class RpcClient {
     return Object.assign(new RpcClient(this), { scenario, counter: this.counter });
   }
 
-  async #post(body, timeoutMs) {
+  async #post(body, timeoutMs, event) {
+    const request = JSON.stringify(body);
+    event.requestBytes = Buffer.byteLength(request);
     const res = await fetch(this.url, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body),
+      body: request,
       signal: AbortSignal.timeout(timeoutMs ?? this.timeoutMs),
     });
-    const text = await res.text();
+    event.httpStatus = res.status;
+    const response = Buffer.from(await res.arrayBuffer());
+    event.bytes = response.length;
+    const text = response.toString('utf8');
     let json;
-    try { json = JSON.parse(text); } catch { throw new RpcError(`http_${res.status}`, `HTTP ${res.status}: ${truncate(text, 200)}`); }
-    return { json, bytes: text.length };
+    try { json = JSON.parse(text); } catch {
+      throw new RpcError(res.ok ? 'protocol' : 'http_' + res.status, 'HTTP ' + res.status + ': ' + truncate(text, 200));
+    }
+    if (!res.ok) throw new RpcError(json?.error?.code ?? "http_" + res.status, json?.error?.message ?? "HTTP " + res.status);
+    return json;
   }
 
   #event(method, params, step, transport, note) {
@@ -88,8 +100,9 @@ export class RpcClient {
     const event = this.#event(method, params, step, 'http', note);
     let err, result;
     try {
-      const { json, bytes } = await this.#post({ jsonrpc: '2.0', id: this.counter.id++, method, params }, timeoutMs);
-      event.bytes = bytes;
+      const id = this.counter.id++;
+      const json = await this.#post({ jsonrpc: '2.0', id, method, params }, timeoutMs, event);
+      if (!validReply(json, id)) throw new RpcError('protocol', 'Invalid JSON-RPC response');
       if (json.error) {
         Object.assign(event, { ok: false, errorCode: json.error.code, error: truncate(json.error.message, 300) });
         err = new RpcError(json.error.code, json.error.message, json.error.data);
@@ -104,7 +117,10 @@ export class RpcClient {
     }
     event.endMs = now();
     this.timeline.write(finish(event));
-    if (allowError) return err ? { error: err } : { result };
+    if (allowError) {
+      const timing = { startMs: event.startMs, endMs: event.endMs };
+      return err ? { error: err, ...timing } : { result, ...timing };
+    }
     if (err) throw err;
     return result;
   }
@@ -114,19 +130,26 @@ export class RpcClient {
     const body = requests.map(([method, params]) => ({ jsonrpc: '2.0', id: this.counter.id++, method, params }));
     const event = this.#event(`batch[${requests.length}]`, requests.map(r => r[0]), step, 'http-batch');
     let out;
+    event.items = requests.length;
     try {
-      const { json, bytes } = await this.#post(body, timeoutMs);
-      const items = Array.isArray(json) ? json : [json];
-      const byId = new Map(items.map(i => [i.id, i]));
-      out = body.map(b => byId.get(b.id) ?? { error: { code: 'missing', message: 'no batch item' } });
+      const json = await this.#post(body, timeoutMs, event);
+      if (!Array.isArray(json)) throw new RpcError(json?.error?.code ?? 'protocol', json?.error?.message ?? 'Invalid JSON-RPC batch response');
+      const byId = new Map(json.map(item => [item?.id, item]));
+      if (byId.size !== json.length) throw new RpcError('protocol', 'Duplicate JSON-RPC batch response ID');
+      out = body.map(request => {
+        const item = byId.get(request.id);
+        if (!item) return { error: { code: 'missing', message: 'no batch item' } };
+        return validReply(item, request.id) ? item : { error: { code: 'protocol', message: 'Invalid JSON-RPC batch item' } };
+      });
       const errors = out.filter(i => i.error);
       Object.assign(event, {
-        bytes, ok: errors.length === 0, items: requests.length, failedItems: errors.length,
+        ok: errors.length === 0, failedItems: errors.length,
         errorCode: errors[0]?.error?.code, error: truncate(errors[0]?.error?.message, 300),
       });
     } catch (e) {
       const code = e?.name === 'TimeoutError' ? 'timeout' : (e instanceof RpcError ? e.code : 'transport');
       Object.assign(event, { ok: false, errorCode: code, error: truncate(e.message, 300) });
+      event.failedItems = requests.length;
       out = body.map(() => ({ error: { code, message: e.message } }));
     }
     event.endMs = now();
