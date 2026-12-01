@@ -9,6 +9,22 @@ same workload.
 The first comparison is the Nethermind light client with and without hosted personal accounts
 (`--host-accounts`). A public full-node RPC runs alongside as a reference point.
 
+## Quickstart
+
+Install Node.js 24+ and start Docker with Linux containers and outbound P2P access. From
+a fresh checkout, pull the release image and run a read-only Sepolia transfer preparation
+against Nethermind and PublicNode.
+
+```sh
+npm ci
+docker pull nethermindeth/nethermind:light-client-1.0.2
+npm run bench -- --targets=nethermind-lc,publicnode --active=metamask-send --passive=
+```
+
+Open `results/<run-id>/report.html` in a browser after the run. Use `npm run bench` for the
+full workload, including the hosted-account target. The same image serves both Nethermind
+targets.
+
 ## What a run measures
 
 1. **Lifecycle.** Container launches are concurrent. The harness starts each target from a
@@ -51,39 +67,25 @@ Real wallet captures and how they differ from the assumed scenarios: [docs/real-
 
 ## Results
 
-Each run writes `results/<run-id>/`:
+Each run generates files under the ignored `results/<run-id>/` directory:
 
 - `report.html`: a self-contained report with an at-a-glance comparison, a lifecycle chart, the
   whole-run request timeline, per-scenario waterfalls (hover shows method, step, parameters,
   timing and result), latency by method, an error catalogue and hosted-account refreshes.
 - `timeline.jsonl`: every request (`rpc`), subscription notification, startup stage, milestone,
-  resource sample and scenario result, with wall-clock timestamps.
+  resource sample and scenario result, with wall-clock timestamps. Signed transaction request
+  parameters are omitted.
 - `summary.json` contains per-target milestones, scenario metrics, latency by method and step,
   RPC envelope and item failures, plus resource summaries for startup, active, quiet and
   passive windows. The memory sample at or after ten minutes includes its exact offset.
 - `run.json` records image IDs, arguments, host, clock offset, options and input hashes.
-- `<target>/container.log`, `<target>/container-inspect.json`: the client's own logs.
+- `<target>/container.log`: the client's own logs.
 
-See [results/README.md](results/README.md) for an index of published runs and their findings.
+Regenerate the HTML with `npm run report -- results/<run-id>`.
 
-## Running
+## Run options
 
-Requirements: Node.js 24+, Docker, outbound P2P (the light client dials public beacon and
-execution peers), and a reference RPC.
-
-```sh
-npm ci
-# Build the light client image from a Nethermind checkout (tag must match targets/*.json):
-docker build -f tools/LightClient/Dockerfile --build-arg COMMIT_HASH=883a284c37 -t lcb/nethermind-lc:883a284c37 <nethermind-checkout>
-# Refresh fat accounts (optional; the committed list is used otherwise):
-npm run find-fat-accounts
-# Full comparison, read-only (the send scenario stops before signing):
-node src/run.mjs --targets nethermind-lc,nethermind-lc-hosted,publicnode
-# Including real Sepolia transactions from the configured testnet sender:
-LCB_SENDER_KEY=0x... node src/run.mjs --targets nethermind-lc,nethermind-lc-hosted,publicnode --broadcast
-# Regenerate a report:
-node src/report.mjs results/<run-id>
-```
+Run `npm run find-fat-accounts` to refresh the committed list used by the portfolio scenario.
 
 Set `--active` and `--passive` with comma-separated scenario lists. Use `id@label` to
 repeat a scenario under its own lane, and an empty list to skip a group. The other options are
@@ -97,7 +99,7 @@ This run measures cold startup followed by ten minutes of background synchroniza
 node src/run.mjs --targets=nethermind-lc --active= --passive= --quiet-ms=600000 --run-id=lc-cold-1
 ```
 
-`--broadcast` sends `wallet.sendValueWei` (0.0001 ETH) from `wallet.sender` to
+`--broadcast` with `LCB_SENDER_KEY` set sends `wallet.sendValueWei` (0.0001 ETH) from `wallet.sender` to
 `wallet.recipient` in `config/sepolia.json`, once per target with `"send": true`. Before
 signing, the harness checks that the key matches the sender and the chain ID matches. It
 refuses gas above `maxGas` and fee caps above `maxFeeWei`, because gas and fees come from the

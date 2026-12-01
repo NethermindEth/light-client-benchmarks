@@ -42,7 +42,7 @@ export default {
     }
 
     const key = process.env.LCB_SENDER_KEY;
-    if (!options.broadcast || !key || target.send === false) {
+    if (!options.broadcast || !key || target.send !== true) {
       notes.push(!options.broadcast ? 'dry run (pass --broadcast to send)' : !key ? 'LCB_SENDER_KEY not set: dry run' : 'target has send disabled: dry run');
       return { metrics: { ...marks, failedRequests: 0, broadcast: false }, notes };
     }

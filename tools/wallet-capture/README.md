@@ -4,12 +4,15 @@ Drivers that record what real browser wallets send to an RPC. Each session start
 Testing with one wallet extension and a dedicated profile. The wallet's network RPC points at
 [`../record-proxy.mjs`](../record-proxy.mjs), which records every JSON-RPC request and response
 with timing; `netlog.mjs` records the extension's other HTTP traffic over CDP (host, path,
-status, no bodies). Phases are marked in the recording.
+status, no bodies). Send recordings keep the response and timing and omit signed transaction
+request parameters. Phases are marked in the recording.
 
 ## Setup used for `recordings/`
 
 - `LCB_CAPTURE_DIR` (default `C:/Temp/lcb-browser`) holds:
-  - `cft/`: Chrome for Testing 158 (`npx @puppeteer/browsers install chrome@stable --path $LCB_CAPTURE_DIR/cft`). Branded Chrome ignores `--load-extension`.
+  - `cft/`: Chrome for Testing 158.0.8127.36. With the default capture directory, run
+    `npx @puppeteer/browsers install chrome@158.0.8127.36 --path C:/Temp/lcb-browser/cft`.
+    Branded Chrome ignores `--load-extension`.
   - `metamask-13.57.0/`: the official `metamask-chrome-13.57.0.zip` from GitHub releases (checksum verified against `SHA256SUMS`).
   - `rabby-0.94.17/`: the official `Rabby_v0.94.17.zip` from GitHub releases.
   - `profile-mm/`, `profile-rabby/`: browser profiles, never committed.

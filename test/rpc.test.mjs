@@ -31,6 +31,18 @@ test('single RPC records application bytes, timing and valid Unicode result', as
   assert.equal(events[0].bytes, responseSizes[0]);
 });
 
+test('raw transaction parameters are omitted from the timeline', async t => {
+  const signed = '0x02deadbeef';
+  const hash = '0x' + 'ab'.repeat(32);
+  const { client, events } = fakeRpc(t, request => {
+    assert.deepEqual(request.params, [signed]);
+    return [200, { jsonrpc: '2.0', id: request.id, result: hash }];
+  });
+  assert.equal(await client.call('eth_sendRawTransaction', [signed]), hash);
+  assert.equal(events[0].params, undefined);
+  assert.equal(events[0].result, hash);
+});
+
 test('single RPC rejects unsuccessful HTTP and indeterminate JSON-RPC responses', async t => {
   const replies = [
     request => [500, { jsonrpc: '2.0', id: request.id, result: '0x0' }],

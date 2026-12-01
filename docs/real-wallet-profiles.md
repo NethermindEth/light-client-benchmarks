@@ -73,4 +73,5 @@ secures what the wallet reads over RPC; it does not see or verify any of this.
 
 The [`replay`](../src/scenarios/replay.mjs) scenario replays these captures against any target
 at the recorded timing, remapping pinned numbers to the live head (`--replay
-label=recordings/...`, lane `replay@label`). Results: see [results/README.md](../results/README.md).
+label=recordings/...`, lane `replay@label`). See the [replay guide](benchmarks/replay/README.md)
+for the capture choices and request details.

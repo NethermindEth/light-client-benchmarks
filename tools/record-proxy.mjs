@@ -46,17 +46,18 @@ export function startRecordingProxy({ out, upstream, port = 8546, allowSend = fa
     const id = ++seq;
     let body;
     try { body = JSON.parse(raw); } catch {
-      write({ type: 'rpc', seq: id, startMs, origin, parseError: true, raw: raw.slice(0, 2000) });
+      write({ type: 'rpc', seq: id, startMs, origin, parseError: true });
       res.writeHead(400).end();
       return;
     }
-    const items = Array.isArray(body) ? body : [body];
+    const batch = Array.isArray(body);
+    const items = batch ? body : [body];
     const blocked = !allowSend && items.some(i => SEND_METHODS.has(i.method));
     let status, text;
     if (blocked) {
       status = 200;
       const reply = items.map(i => ({ jsonrpc: '2.0', id: i.id, error: { code: -32000, message: 'blocked by recording proxy (pass --allow-send)' } }));
-      text = JSON.stringify(Array.isArray(body) ? reply : reply[0]);
+      text = JSON.stringify(batch ? reply : reply[0]);
     } else {
       try {
         const up = await fetch(upstream, { method: 'POST', headers: { 'content-type': 'application/json' }, body: raw, signal: AbortSignal.timeout(90_000) });
@@ -70,16 +71,18 @@ export function startRecordingProxy({ out, upstream, port = 8546, allowSend = fa
     const endMs = Date.now();
     let response;
     try { response = JSON.parse(text); } catch { response = text.slice(0, 2000); }
+    const recorded = items.map(item =>
+      item.method === 'eth_sendRawTransaction' ? { ...item, params: undefined } : item);
     write({
       type: 'rpc', seq: id, startMs, endMs, durationMs: endMs - startMs, sinceStartMs: startMs - t0,
-      origin, userAgent: req.headers['user-agent'], batch: Array.isArray(body), request: body, status, response, blocked,
+      origin, userAgent: req.headers['user-agent'], batch, request: batch ? recorded : recorded[0], status, response, blocked,
     });
     log(`${id} ${items.map(i => i.method).join(',')} ${endMs - startMs}ms${blocked ? ' BLOCKED' : ''}`);
     res.writeHead(status, { 'content-type': 'application/json' }).end(text);
   });
 
   return new Promise(resolve => server.listen(port, '127.0.0.1', () => resolve({
-    url: `http://127.0.0.1:${port}`,
+    url: `http://127.0.0.1:${server.address().port}`,
     mark: (label, detail) => write({ type: 'mark', label, detail, atMs: Date.now(), sinceStartMs: Date.now() - t0 }),
     close: () => new Promise(r => server.close(() => stream.end(r))),
   })));

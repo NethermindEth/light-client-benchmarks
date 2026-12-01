@@ -88,7 +88,8 @@ export class RpcClient {
   #event(method, params, step, transport, note) {
     return {
       type: 'rpc', arm: this.arm, role: this.role, scenario: this.scenario, step: step ?? method,
-      method, params: truncate(params, 400), startMs: now(), transport, note,
+      method, params: method === 'eth_sendRawTransaction' ? undefined : truncate(params, 400),
+      startMs: now(), transport, note,
     };
   }
 

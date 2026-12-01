@@ -8,12 +8,14 @@ import { startRecordingProxy } from '../record-proxy.mjs';
 import { connect, sleep } from './lib.mjs';
 const ROOT = process.env.LCB_CAPTURE_DIR ?? 'C:/Temp/lcb-browser';
 const [out, plan] = process.argv.slice(2);
+const steps = plan.split(',');
 const W = process.env.WALLET === 'rabby'
   ? { profile: `${ROOT}/profile-rabby`, ext: `${ROOT}/rabby-0.94.17`, port: 8548, cdp: '9334', unlock: 'rabby-unlock.mjs', page: 'nlddmcbpnlicpeimkkeejpjkcjifelpk/' }
   : { profile: `${ROOT}/profile-mm`, ext: `${ROOT}/metamask-13.57.0`, port: 8546, cdp: '9333', unlock: 'unlock.mjs', page: '/home.html' };
 process.env.CDP_PORT = W.cdp;
 mkdirSync(out, { recursive: true });
-const proxy = await startRecordingProxy({ out, upstream: 'https://ethereum-sepolia-rpc.publicnode.com', port: W.port, allowSend: plan.includes('send') });
+const proxy = await startRecordingProxy({ out, upstream: 'https://ethereum-sepolia-rpc.publicnode.com', port: W.port,
+  allowSend: steps.some(step => step.split(':')[0] === 'send') });
 const chrome = spawn(`${ROOT}/cft/chrome/win64-158.0.8127.36/chrome-win64/chrome.exe`, [
   `--user-data-dir=${W.profile}`, `--remote-debugging-port=${W.cdp}`,
   `--load-extension=${W.ext}`, `--disable-extensions-except=${W.ext}`,
@@ -24,7 +26,7 @@ const netlog = spawn(process.execPath, ['netlog.mjs', `${out}/http.jsonl`], { st
 const log = m => console.log(new Date().toISOString().slice(11, 19), m);
 // Async on purpose: the recording proxy runs in this process and must keep serving while helpers run.
 const run = async (script, ...a) => { try { log((await execFileAsync(process.execPath, [script, ...a], { encoding: 'utf8', timeout: 180000, env: { ...process.env, MSYS_NO_PATHCONV: '1' } })).stdout.trim()); } catch (e) { log(`${script} failed: ${e.stdout ?? ''} ${e.message}`); } };
-for (const step of plan.split(',')) {
+for (const step of steps) {
   const [cmd, arg] = step.split(':');
   log(`phase ${step}`);
   proxy.mark(`phase:${step}`);

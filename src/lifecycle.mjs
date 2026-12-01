@@ -56,7 +56,6 @@ export async function stopTarget(handle, dir) {
   try {
     const logs = await run('docker', ['logs', '-t', name], { maxBuffer: 512 * 1024 * 1024 });
     writeFileSync(`${dir}/container.log`, logs.stdout + logs.stderr);
-    writeFileSync(`${dir}/container-inspect.json`, await docker('inspect', name));
   } catch (e) {
     writeFileSync(`${dir}/container.log`, `failed to collect logs: ${e.message}\n`);
   }
