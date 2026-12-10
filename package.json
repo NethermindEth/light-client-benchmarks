@@ -15,7 +15,7 @@
     "find-fat-accounts": "node tools/find-fat-accounts.mjs --out config/sepolia-fat-accounts.json"
   },
   "dependencies": {
-    "viem": "2.58.8"
+    "viem": "2.58.10"
   },
   "devDependencies": {
     "puppeteer-core": "^25.19.0"
